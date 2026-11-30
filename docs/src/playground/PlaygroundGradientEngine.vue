@@ -3,7 +3,14 @@
 	import PlaygroundVoiceRecorder from './PlaygroundVoiceRecorder.vue';
 	import { computed, onMounted, ref, watch, type CSSProperties } from 'vue';
 	import DocsCode from '@docs/components/DocsCode.vue';
-	import { GExpansion } from '@/components';
+	import {
+		GExpansion,
+		GTab,
+		GTabList,
+		GTabPanel,
+		GTabPanels,
+		GTabs
+	} from '@/components';
 	import GInput from '@/components/ui/GInput/GInput.vue';
 	import GSelect from '@/components/ui/GSelect/GSelect.vue';
 	import GText from '@/components/ui/GText/GText.vue';
@@ -149,6 +156,7 @@
 		value
 	}));
 
+	const activeTab = ref('formats');
 	const preset = ref<GradientPresetName>('brandGlare');
 	const seed = ref('#704bfd');
 	const recipe = ref<GradientRecipe>('glare');
@@ -507,7 +515,6 @@ const animationCss = toGradientAnimationCSS({
 	};
 
 	onMounted(() => {
-		drawCanvas();
 		Promise.allSettled([
 			fetch('/example.svg').then((response) => response.text()),
 			fetch('/example-2.svg').then((response) => response.text())
@@ -517,14 +524,12 @@ const animationCss = toGradientAnimationCSS({
 				second.status === 'fulfilled' ? second.value : '';
 		});
 	});
-	watch(model, drawCanvas);
+	watch([model, canvasRef], drawCanvas, { flush: 'post' });
 	watch(morphPreset, applyMorphPreset);
 </script>
 
 <template>
 	<section class="gradient-engine">
-		<playground-reactive-morph />
-		<playground-voice-recorder />
 		<div class="gradient-engine__intro">
 			<g-text
 				type="h-5"
@@ -636,523 +641,571 @@ const animationCss = toGradientAnimationCSS({
 			</p>
 		</div>
 
-		<div class="gradient-engine__format-grid">
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>CSS background</strong>
-					<span>Result</span>
-				</header>
-				<div
-					class="gradient-engine__format-preview gradient-engine__format-preview_css"
-					:style="{ backgroundImage: cssGradient }">
-					CSS background
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated output"
-					text="CSS"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="cssCode"
-						language="css" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="cssSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>Box shadow</strong>
-					<span>Result</span>
-				</header>
-				<div class="gradient-engine__format-controls">
-					<strong>Box shadow settings</strong>
-					<div class="gradient-engine__format-controls-grid">
-						<g-input
-							v-model="shadowLayers"
-							type="range"
-							label="Elevation layers"
-							min="1"
-							max="2"
-							step="1"
-							:message="shadowLayers" />
-						<g-input
-							v-model="shadowOpacity"
-							type="range"
-							label="Opacity"
-							min="0"
-							max="1"
-							step="0.01"
-							:message="shadowOpacity" />
-						<g-input
-							v-model="shadowBlur"
-							type="range"
-							label="Blur"
-							min="8"
-							max="90"
-							step="1"
-							:message="`${shadowBlur}px`" />
-						<g-input
-							v-model="shadowX"
-							type="range"
-							label="X offset"
-							min="-32"
-							max="32"
-							step="1"
-							:message="`${shadowX}px`" />
-						<g-input
-							v-model="shadowY"
-							type="range"
-							label="Y offset"
-							min="-24"
-							max="48"
-							step="1"
-							:message="`${shadowY}px`" />
-						<g-input
-							v-model="shadowSpread"
-							type="range"
-							label="Spread"
-							min="-40"
-							max="16"
-							step="1"
-							:message="`${shadowSpread}px`" />
+		<g-tabs v-model="activeTab">
+			<g-tab-list aria-label="Gradient playground examples">
+				<g-tab
+					value="formats"
+					label="Formats" />
+				<g-tab
+					value="svg"
+					label="SVG" />
+				<g-tab
+					value="effects"
+					label="Effects" />
+				<g-tab
+					value="motion"
+					label="Motion" />
+				<g-tab
+					value="reactive-morph"
+					label="Reactive Morph" />
+				<g-tab
+					value="voice"
+					label="Voice" />
+			</g-tab-list>
+			<g-tab-panels class="gradient-engine__panels">
+				<g-tab-panel value="formats">
+					<div class="gradient-engine__format-grid">
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>CSS background</strong>
+								<span>Result</span>
+							</header>
+							<div
+								class="gradient-engine__format-preview gradient-engine__format-preview_css"
+								:style="{ backgroundImage: cssGradient }">
+								CSS background
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated output"
+								text="CSS"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="cssCode"
+									language="css" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="cssSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>Canvas</strong>
+								<span>Result</span>
+							</header>
+							<div
+								class="gradient-engine__format-preview gradient-engine__format-preview_canvas">
+								<canvas
+									ref="canvasRef"
+									class="gradient-engine__canvas"
+									aria-label="Canvas gradient preview">
+								</canvas>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="canvasCode"
+									language="ts" />
+							</g-expansion>
+						</section>
 					</div>
-				</div>
-				<div class="gradient-engine__format-preview">
-					<div
-						class="gradient-engine__shadow-sample"
-						:style="{
-							backgroundImage: cssGradient,
-							boxShadow
-						}"></div>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated output"
-					text="CSS"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="boxShadowCode"
-						language="css" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="boxShadowSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>Drop shadow filter</strong>
-					<span>Result</span>
-				</header>
-				<div class="gradient-engine__format-controls">
-					<strong>Drop shadow settings</strong>
-					<div class="gradient-engine__format-controls-grid">
-						<g-input
-							v-model="filterLayers"
-							type="range"
-							label="Layers"
-							min="1"
-							max="5"
-							step="1"
-							:message="filterLayers" />
-						<g-input
-							v-model="filterOpacity"
-							type="range"
-							label="Opacity"
-							min="0"
-							max="1"
-							step="0.01"
-							:message="filterOpacity" />
-						<g-input
-							v-model="filterBlur"
-							type="range"
-							label="Blur"
-							min="4"
-							max="60"
-							step="1"
-							:message="`${filterBlur}px`" />
-						<g-input
-							v-model="filterY"
-							type="range"
-							label="Y offset"
-							min="-24"
-							max="48"
-							step="1"
-							:message="`${filterY}px`" />
+				</g-tab-panel>
+				<g-tab-panel value="svg">
+					<div class="gradient-engine__format-grid">
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>SVG paint server</strong>
+								<span>Result</span>
+							</header>
+							<div
+								class="gradient-engine__format-preview gradient-engine__format-preview_svg"
+								v-html="svgMarkup"></div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated output"
+								text="HTML"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="svgCode"
+									language="html" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="svgSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>Source SVG animation</strong>
+								<span>Result</span>
+							</header>
+							<div class="gradient-engine__format-controls">
+								<strong>Source SVG animation</strong>
+								<div
+									class="gradient-engine__format-controls-grid">
+									<g-input
+										v-model="svgStrokeWidth"
+										type="range"
+										label="Stroke"
+										min="0.4"
+										max="8"
+										step="0.1"
+										:message="`${svgStrokeWidth}px`" />
+								</div>
+							</div>
+							<div
+								class="gradient-engine__format-preview gradient-engine__format-preview_svg-path">
+								<div class="gradient-engine__source-grid">
+									<div
+										class="gradient-engine__source-preview"
+										v-html="svgPathMarkup"></div>
+									<div
+										v-if="svgPathMarkup2"
+										class="gradient-engine__source-preview"
+										v-html="svgPathMarkup2"></div>
+								</div>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="sourceSvgSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
 					</div>
-				</div>
-				<div class="gradient-engine__format-preview">
-					<div
-						class="gradient-engine__filter-sample"
-						:style="{
-							backgroundImage: cssGradient,
-							filter: dropShadow
-						}"></div>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated output"
-					text="CSS"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="filterCode"
-						language="css" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="filterSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section
-				class="gradient-engine__format-card gradient-engine__format-card_wide">
-				<header class="gradient-engine__format-header">
-					<strong>Morph background</strong>
-					<span>Result</span>
-				</header>
-				<div v-html="morphFilterMarkup"></div>
-				<div class="gradient-engine__format-controls">
-					<strong>Morph filter settings</strong>
-					<div class="gradient-engine__format-controls-grid">
-						<g-select
-							v-model="morphPreset"
-							label="Preset"
-							:items="morphPresets" />
-						<g-select
-							v-model="morphBlendMode"
-							label="Blend mode"
-							:items="morphBlendModes" />
-						<g-input
-							v-model="morphBlobCount"
-							type="range"
-							label="Blobs"
-							min="2"
-							max="10"
-							step="1"
-							:message="morphBlobCount" />
-						<g-input
-							v-model="morphBlur"
-							type="range"
-							label="Blur"
-							min="0"
-							max="120"
-							step="1"
-							:message="`${morphBlur}px`" />
-						<g-input
-							v-model="morphContrast"
-							type="range"
-							label="Contrast"
-							min="0"
-							max="36"
-							step="1"
-							:message="morphContrast" />
-						<g-input
-							v-model="morphOpacity"
-							type="range"
-							label="Opacity"
-							min="0"
-							max="1"
-							step="0.01"
-							:message="morphOpacity" />
-						<g-input
-							v-model="morphDuration"
-							type="range"
-							label="Duration"
-							min="1600"
-							max="14000"
-							step="100"
-							:message="`${morphDuration}ms`" />
+				</g-tab-panel>
+				<g-tab-panel value="effects">
+					<div class="gradient-engine__format-grid">
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>Box shadow</strong>
+								<span>Result</span>
+							</header>
+							<div class="gradient-engine__format-controls">
+								<strong>Box shadow settings</strong>
+								<div
+									class="gradient-engine__format-controls-grid">
+									<g-input
+										v-model="shadowLayers"
+										type="range"
+										label="Elevation layers"
+										min="1"
+										max="2"
+										step="1"
+										:message="shadowLayers" />
+									<g-input
+										v-model="shadowOpacity"
+										type="range"
+										label="Opacity"
+										min="0"
+										max="1"
+										step="0.01"
+										:message="shadowOpacity" />
+									<g-input
+										v-model="shadowBlur"
+										type="range"
+										label="Blur"
+										min="8"
+										max="90"
+										step="1"
+										:message="`${shadowBlur}px`" />
+									<g-input
+										v-model="shadowX"
+										type="range"
+										label="X offset"
+										min="-32"
+										max="32"
+										step="1"
+										:message="`${shadowX}px`" />
+									<g-input
+										v-model="shadowY"
+										type="range"
+										label="Y offset"
+										min="-24"
+										max="48"
+										step="1"
+										:message="`${shadowY}px`" />
+									<g-input
+										v-model="shadowSpread"
+										type="range"
+										label="Spread"
+										min="-40"
+										max="16"
+										step="1"
+										:message="`${shadowSpread}px`" />
+								</div>
+							</div>
+							<div class="gradient-engine__format-preview">
+								<div
+									class="gradient-engine__shadow-sample"
+									:style="{
+										backgroundImage: cssGradient,
+										boxShadow
+									}"></div>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated output"
+								text="CSS"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="boxShadowCode"
+									language="css" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="boxShadowSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
+						<section class="gradient-engine__format-card">
+							<header class="gradient-engine__format-header">
+								<strong>Drop shadow filter</strong>
+								<span>Result</span>
+							</header>
+							<div class="gradient-engine__format-controls">
+								<strong>Drop shadow settings</strong>
+								<div
+									class="gradient-engine__format-controls-grid">
+									<g-input
+										v-model="filterLayers"
+										type="range"
+										label="Layers"
+										min="1"
+										max="5"
+										step="1"
+										:message="filterLayers" />
+									<g-input
+										v-model="filterOpacity"
+										type="range"
+										label="Opacity"
+										min="0"
+										max="1"
+										step="0.01"
+										:message="filterOpacity" />
+									<g-input
+										v-model="filterBlur"
+										type="range"
+										label="Blur"
+										min="4"
+										max="60"
+										step="1"
+										:message="`${filterBlur}px`" />
+									<g-input
+										v-model="filterY"
+										type="range"
+										label="Y offset"
+										min="-24"
+										max="48"
+										step="1"
+										:message="`${filterY}px`" />
+								</div>
+							</div>
+							<div class="gradient-engine__format-preview">
+								<div
+									class="gradient-engine__filter-sample"
+									:style="{
+										backgroundImage: cssGradient,
+										filter: dropShadow
+									}"></div>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated output"
+								text="CSS"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="filterCode"
+									language="css" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="filterSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
 					</div>
-				</div>
-				<div class="gradient-engine__format-preview">
-					<div
-						class="gradient-engine__morph-sample"
-						:style="{
-							backgroundImage: `linear-gradient(135deg, rgb(24 18 54 / 78%), rgb(20 17 42 / 70%)), ${cssGradient}`
-						}">
-						<div
-							class="gradient-engine__morph-blobs"
-							:style="{
-								filter: morphFilter,
-								mixBlendMode: morphOptions.blendMode,
-								'--gradient-engine-morph-blend-mode':
-									morphOptions.blendMode,
-								opacity: morphOptions.opacity
-							}">
-							<span
-								v-for="(blob, index) in morphBlobs"
-								:key="index"
-								class="gradient-engine__morph-blob"
-								:style="{
-									top: `${blob.y}%`,
-									left: `${blob.x}%`,
-									width: `${blob.size}%`,
-									'--gradient-engine-morph-blob-color':
-										blob.color,
-									'--gradient-engine-morph-x': `${blob.dx}%`,
-									'--gradient-engine-morph-x2': `${blob.dx2}%`,
-									'--gradient-engine-morph-y': `${blob.dy}%`,
-									'--gradient-engine-morph-y2': `${blob.dy2}%`,
-									'--gradient-engine-morph-origin-x':
-										blob.originX,
-									'--gradient-engine-morph-origin-y':
-										blob.originY,
-									'--gradient-engine-morph-animation':
-										blob.animationName,
-									'--gradient-engine-morph-blur': `${blob.blur}px`,
-									'--gradient-engine-morph-opacity':
-										blob.opacity,
-									'--gradient-engine-morph-rotate-mid': `${blob.rotateMid}deg`,
-									'--gradient-engine-morph-rotate-to': `${blob.rotateTo}deg`,
-									'--gradient-engine-morph-scale-mid':
-										blob.scaleMid,
-									'--gradient-engine-morph-scale':
-										blob.scaleTo,
-									animationDelay: `${blob.delay}ms`,
-									animationDuration:
-										typeof blob.duration === 'number'
-											? `${blob.duration}ms`
-											: blob.duration
-								}"></span>
-						</div>
-						<span>morph</span>
+				</g-tab-panel>
+				<g-tab-panel value="motion">
+					<div class="gradient-engine__format-grid">
+						<section
+							class="gradient-engine__format-card gradient-engine__format-card_wide">
+							<header class="gradient-engine__format-header">
+								<strong>Morph background</strong>
+								<span>Result</span>
+							</header>
+							<div v-html="morphFilterMarkup"></div>
+							<div class="gradient-engine__format-controls">
+								<strong>Morph filter settings</strong>
+								<div
+									class="gradient-engine__format-controls-grid">
+									<g-select
+										v-model="morphPreset"
+										label="Preset"
+										:items="morphPresets" />
+									<g-select
+										v-model="morphBlendMode"
+										label="Blend mode"
+										:items="morphBlendModes" />
+									<g-input
+										v-model="morphBlobCount"
+										type="range"
+										label="Blobs"
+										min="2"
+										max="10"
+										step="1"
+										:message="morphBlobCount" />
+									<g-input
+										v-model="morphBlur"
+										type="range"
+										label="Blur"
+										min="0"
+										max="120"
+										step="1"
+										:message="`${morphBlur}px`" />
+									<g-input
+										v-model="morphContrast"
+										type="range"
+										label="Contrast"
+										min="0"
+										max="36"
+										step="1"
+										:message="morphContrast" />
+									<g-input
+										v-model="morphOpacity"
+										type="range"
+										label="Opacity"
+										min="0"
+										max="1"
+										step="0.01"
+										:message="morphOpacity" />
+									<g-input
+										v-model="morphDuration"
+										type="range"
+										label="Duration"
+										min="1600"
+										max="14000"
+										step="100"
+										:message="`${morphDuration}ms`" />
+								</div>
+							</div>
+							<div class="gradient-engine__format-preview">
+								<div
+									class="gradient-engine__morph-sample"
+									:style="{
+										backgroundImage: `linear-gradient(135deg, rgb(24 18 54 / 78%), rgb(20 17 42 / 70%)), ${cssGradient}`
+									}">
+									<div
+										class="gradient-engine__morph-blobs"
+										:style="{
+											filter: morphFilter,
+											mixBlendMode:
+												morphOptions.blendMode,
+											'--gradient-engine-morph-blend-mode':
+												morphOptions.blendMode,
+											opacity: morphOptions.opacity
+										}">
+										<span
+											v-for="(blob, index) in morphBlobs"
+											:key="index"
+											class="gradient-engine__morph-blob"
+											:style="{
+												top: `${blob.y}%`,
+												left: `${blob.x}%`,
+												width: `${blob.size}%`,
+												'--gradient-engine-morph-blob-color':
+													blob.color,
+												'--gradient-engine-morph-x': `${blob.dx}%`,
+												'--gradient-engine-morph-x2': `${blob.dx2}%`,
+												'--gradient-engine-morph-y': `${blob.dy}%`,
+												'--gradient-engine-morph-y2': `${blob.dy2}%`,
+												'--gradient-engine-morph-origin-x':
+													blob.originX,
+												'--gradient-engine-morph-origin-y':
+													blob.originY,
+												'--gradient-engine-morph-animation':
+													blob.animationName,
+												'--gradient-engine-morph-blur': `${blob.blur}px`,
+												'--gradient-engine-morph-opacity':
+													blob.opacity,
+												'--gradient-engine-morph-rotate-mid': `${blob.rotateMid}deg`,
+												'--gradient-engine-morph-rotate-to': `${blob.rotateTo}deg`,
+												'--gradient-engine-morph-scale-mid':
+													blob.scaleMid,
+												'--gradient-engine-morph-scale':
+													blob.scaleTo,
+												animationDelay: `${blob.delay}ms`,
+												animationDuration:
+													typeof blob.duration ===
+													'number'
+														? `${blob.duration}ms`
+														: blob.duration
+											}"></span>
+									</div>
+									<span>morph</span>
+								</div>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated SVG filter"
+								text="HTML"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="morphMarkupCode"
+									language="html" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated CSS"
+								text="CSS"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="morphCssCode"
+									language="css" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="morphSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
+						<section
+							class="gradient-engine__format-card gradient-engine__format-card_wide">
+							<header class="gradient-engine__format-header">
+								<strong>Animation CSS</strong>
+								<span>Result</span>
+							</header>
+							<div class="gradient-engine__format-controls">
+								<strong>Animation settings</strong>
+								<div
+									class="gradient-engine__format-controls-grid">
+									<g-select
+										v-model="animationPreset"
+										label="Preset"
+										:items="animationPresets" />
+									<g-input
+										v-model="animationDuration"
+										type="range"
+										label="Duration"
+										min="1200"
+										max="12000"
+										step="100"
+										:message="`${animationDuration}ms`" />
+								</div>
+							</div>
+							<div
+								class="gradient-engine__format-preview gradient-engine__format-preview_animation"
+								:class="`gradient-engine__format-preview_animation-${animationPreset}`"
+								:style="animatedStyles">
+								<span>{{ animationPreset }}</span>
+							</div>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Generated output"
+								text="CSS"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="animationCSS"
+									language="css" />
+							</g-expansion>
+							<g-expansion
+								class="gradient-engine__disclosure"
+								title="Source"
+								text="TypeScript"
+								variant="outlined"
+								size="s"
+								:border-width="1"
+								:eager="true">
+								<docs-code
+									:code="animationSourceCode"
+									language="ts" />
+							</g-expansion>
+						</section>
 					</div>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated SVG filter"
-					text="HTML"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="morphMarkupCode"
-						language="html" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated CSS"
-					text="CSS"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="morphCssCode"
-						language="css" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="morphSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>SVG paint server</strong>
-					<span>Result</span>
-				</header>
-				<div
-					class="gradient-engine__format-preview gradient-engine__format-preview_svg"
-					v-html="svgMarkup"></div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated output"
-					text="HTML"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="svgCode"
-						language="html" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="svgSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>Source SVG animation</strong>
-					<span>Result</span>
-				</header>
-				<div class="gradient-engine__format-controls">
-					<strong>Source SVG animation</strong>
-					<div class="gradient-engine__format-controls-grid">
-						<g-input
-							v-model="svgStrokeWidth"
-							type="range"
-							label="Stroke"
-							min="0.4"
-							max="8"
-							step="0.1"
-							:message="`${svgStrokeWidth}px`" />
-					</div>
-				</div>
-				<div
-					class="gradient-engine__format-preview gradient-engine__format-preview_svg-path">
-					<div class="gradient-engine__source-grid">
-						<div
-							class="gradient-engine__source-preview"
-							v-html="svgPathMarkup"></div>
-						<div
-							v-if="svgPathMarkup2"
-							class="gradient-engine__source-preview"
-							v-html="svgPathMarkup2"></div>
-					</div>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="sourceSvgSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section class="gradient-engine__format-card">
-				<header class="gradient-engine__format-header">
-					<strong>Canvas</strong>
-					<span>Result</span>
-				</header>
-				<div
-					class="gradient-engine__format-preview gradient-engine__format-preview_canvas">
-					<canvas
-						ref="canvasRef"
-						class="gradient-engine__canvas"
-						aria-label="Canvas gradient preview">
-					</canvas>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="canvasCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-
-			<section
-				class="gradient-engine__format-card gradient-engine__format-card_wide">
-				<header class="gradient-engine__format-header">
-					<strong>Animation CSS</strong>
-					<span>Result</span>
-				</header>
-				<div class="gradient-engine__format-controls">
-					<strong>Animation settings</strong>
-					<div class="gradient-engine__format-controls-grid">
-						<g-select
-							v-model="animationPreset"
-							label="Preset"
-							:items="animationPresets" />
-						<g-input
-							v-model="animationDuration"
-							type="range"
-							label="Duration"
-							min="1200"
-							max="12000"
-							step="100"
-							:message="`${animationDuration}ms`" />
-					</div>
-				</div>
-				<div
-					class="gradient-engine__format-preview gradient-engine__format-preview_animation"
-					:class="`gradient-engine__format-preview_animation-${animationPreset}`"
-					:style="animatedStyles">
-					<span>{{ animationPreset }}</span>
-				</div>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Generated output"
-					text="CSS"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="animationCSS"
-						language="css" />
-				</g-expansion>
-				<g-expansion
-					class="gradient-engine__disclosure"
-					title="Source"
-					text="TypeScript"
-					variant="outlined"
-					size="s"
-					:border-width="1"
-					:eager="true">
-					<docs-code
-						:code="animationSourceCode"
-						language="ts" />
-				</g-expansion>
-			</section>
-		</div>
+				</g-tab-panel>
+				<g-tab-panel value="reactive-morph">
+					<playground-reactive-morph />
+				</g-tab-panel>
+				<g-tab-panel value="voice">
+					<p class="gradient-engine__panel-note">
+						Leaving this tab clears the current recording or
+						preview.
+					</p>
+					<playground-voice-recorder />
+				</g-tab-panel>
+			</g-tab-panels>
+		</g-tabs>
 	</section>
 </template>
 
@@ -1186,6 +1239,15 @@ const animationCss = toGradientAnimationCSS({
 			margin: 0;
 			font-size: var(--g-token-font-size-xl);
 			color: var(--g-token-color-on-surface);
+		}
+
+		&__panels {
+			margin-top: var(--g-token-space-4);
+		}
+
+		&__panel-note {
+			margin: 0 0 var(--g-token-space-3);
+			color: var(--g-token-text-muted);
 		}
 
 		&__layout {

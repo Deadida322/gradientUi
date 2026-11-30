@@ -139,6 +139,7 @@
 				<g-button
 					class="g-voice-recorder__button"
 					variant="glass"
+					:border-width="0"
 					:backdrop-blur="2"
 					:gradient-icon="false"
 					:morph-options="morphOptions"

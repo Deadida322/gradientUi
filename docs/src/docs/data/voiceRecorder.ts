@@ -3,6 +3,7 @@ import type {
 	DocsComponentCatalogItem
 } from './componentApi';
 import type { DocsComponentPageMeta } from '@docs/types';
+import { docsVoiceReleaseBadge } from './releaseBadges';
 
 export const voiceRecorderCatalog: DocsComponentCatalogItem = {
 	id: 'voice-recorder',
@@ -10,7 +11,7 @@ export const voiceRecorderCatalog: DocsComponentCatalogItem = {
 	group: 'form',
 	description: 'Voice message recording with audio-reactive morph blobs.',
 	to: '/docs/components/voice-recorder',
-	badge: { label: '1.3.0', tone: 'new', title: 'Preview for 1.3.0.' }
+	badge: docsVoiceReleaseBadge
 };
 export const voiceRecorderPage: DocsComponentPageMeta = {
 	id: 'voice-recorder',

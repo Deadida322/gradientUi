@@ -23,6 +23,10 @@
 	} from '@/components';
 	import DocsReleaseBadge from '@docs/components/DocsReleaseBadge.vue';
 	import { componentCatalog, componentGroups } from '@docs/data/componentApi';
+	import {
+		gradientEnginePages,
+		gradientEnginePath
+	} from '@docs/data/gradientEngine';
 	import { docsNavigation } from '@docs/data/navigation';
 	import { docsPageAside } from '@docs/data/pageAside';
 	import { useDocsTheme } from '@docs/use/docsTheme';
@@ -52,7 +56,15 @@
 	];
 	const navbarItems = computed(
 		() =>
-			docsNavigation.find((group) => group.title === 'Guide')?.items ?? []
+			docsNavigation
+				.find((group) => group.title === 'Guide')
+				?.items.filter((item) => item.to !== gradientEnginePath) ?? []
+	);
+	const gradientEngineActive = computed(() =>
+		gradientEnginePages.some((page) => page.to === route.path)
+	);
+	const gradientEngineGroupValue = computed(() =>
+		gradientEngineActive.value ? route.path : gradientEnginePath
 	);
 	const resourceNavbarItems = computed(() =>
 		docsNavigation
@@ -273,6 +285,26 @@
 			</g-navbar-item>
 
 			<g-navbar-menu
+				label="Gradient engine"
+				:value="gradientEngineGroupValue"
+				:close-on-select="false">
+				<template #dropdown="{ closeDropdown }">
+					<nav
+						class="docs-layout__resources-menu"
+						aria-label="Gradient engine">
+						<router-link
+							v-for="page in gradientEnginePages"
+							:key="page.to"
+							class="docs-layout__resource-link"
+							:to="page.to"
+							@click="closeDropdown">
+							{{ page.label }}
+						</router-link>
+					</nav>
+				</template>
+			</g-navbar-menu>
+
+			<g-navbar-menu
 				label="Resources"
 				:value="resourcesGroupValue">
 				<template #dropdown>
@@ -396,19 +428,35 @@
 					v-for="group in docsNavigation"
 					:key="group.title"
 					:label="group.title">
-					<g-nav-item
+					<template
 						v-for="item in group.items"
-						:key="item.to"
-						:label="item.label"
-						:value="item.to"
-						:to="item.to">
-						<span class="docs-layout__nav-label">
-							<span>{{ item.label }}</span>
-							<docs-release-badge
-								v-if="item.badge"
-								:badge="item.badge" />
-						</span>
-					</g-nav-item>
+						:key="item.to">
+						<g-nav-group
+							v-if="item.to === gradientEnginePath"
+							:key="String(gradientEngineActive)"
+							:label="item.label"
+							:default-open="gradientEngineActive"
+							collapsible>
+							<g-nav-item
+								v-for="page in gradientEnginePages"
+								:key="page.to"
+								:label="page.label"
+								:value="page.to"
+								:to="page.to" />
+						</g-nav-group>
+						<g-nav-item
+							v-else
+							:label="item.label"
+							:value="item.to"
+							:to="item.to">
+							<span class="docs-layout__nav-label">
+								<span>{{ item.label }}</span>
+								<docs-release-badge
+									v-if="item.badge"
+									:badge="item.badge" />
+							</span>
+						</g-nav-item>
+					</template>
 				</g-nav-group>
 
 				<g-nav-group label="Components">

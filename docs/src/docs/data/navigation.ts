@@ -1,4 +1,5 @@
 import type { DocsReleaseBadgeMeta } from '@docs/types';
+import { gradientEnginePath } from './gradientEngine';
 
 export interface DocsNavigationGroup {
 	title: string;
@@ -18,7 +19,7 @@ export const docsNavigation: DocsNavigationGroup[] = [
 			{ label: 'Design tokens', to: '/docs/design-tokens' },
 			{
 				label: 'Gradient engine',
-				to: '/docs/gradient-engine'
+				to: gradientEnginePath
 			}
 		]
 	},

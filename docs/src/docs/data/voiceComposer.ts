@@ -3,13 +3,14 @@ import type {
 	DocsComponentCatalogItem
 } from './componentApi';
 import type { DocsComponentPageMeta } from '@docs/types';
+import { docsVoiceReleaseBadge } from './releaseBadges';
 export const voiceComposerCatalog: DocsComponentCatalogItem = {
 	id: 'voice-composer',
 	title: 'GVoiceComposer',
 	group: 'form',
 	description: 'Record, review, delete and send a voice-message draft.',
 	to: '/docs/components/voice-composer',
-	badge: { label: '1.3.0', tone: 'new', title: 'Preview for 1.3.0.' }
+	badge: docsVoiceReleaseBadge
 };
 export const voiceComposerPage: DocsComponentPageMeta = {
 	id: 'voice-composer',

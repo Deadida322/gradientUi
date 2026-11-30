@@ -3,6 +3,7 @@ import type {
 	DocsComponentCatalogItem
 } from './componentApi';
 import type { DocsComponentPageMeta } from '@docs/types';
+import { docsVoiceReleaseBadge } from './releaseBadges';
 
 export const voiceMessageCatalog: DocsComponentCatalogItem = {
 	id: 'voice-message',
@@ -11,7 +12,7 @@ export const voiceMessageCatalog: DocsComponentCatalogItem = {
 	description:
 		'Voice message playback with pause, resume, waveform seeking and smooth progress.',
 	to: '/docs/components/voice-message',
-	badge: { label: '1.3.0', tone: 'new', title: 'Preview for 1.3.0.' }
+	badge: docsVoiceReleaseBadge
 };
 export const voiceMessagePage: DocsComponentPageMeta = {
 	id: 'voice-message',

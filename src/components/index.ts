@@ -205,4 +205,8 @@ export type {
 export { GVoiceComposer } from '@/components/ui/GVoiceComposer';
 export type { GVoiceComposerProps } from '@/components/ui/GVoiceComposer';
 export { VoiceError } from '@/types/voice';
-export type { VoiceErrorCode, VoiceErrorMessages, VoicePlaybackState } from '@/types/voice';
+export type {
+	VoiceErrorCode,
+	VoiceErrorMessages,
+	VoicePlaybackState
+} from '@/types/voice';

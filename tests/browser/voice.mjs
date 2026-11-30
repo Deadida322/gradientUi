@@ -136,7 +136,7 @@ try {
 	);
 	assert.ok(
 		Math.abs(track.width - previewTrack.width) < 1,
-		'Stable waveform width'
+		`Stable waveform width: ${JSON.stringify({ track, previewTrack })}`
 	);
 	await page.evaluate(() => window.voiceTest.lock(true));
 	assert.equal(await play.isDisabled(), true);

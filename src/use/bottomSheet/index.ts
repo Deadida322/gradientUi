@@ -11,7 +11,7 @@ export const useBottomSheet = (options: BottomSheetOptions) => {
 	let startY = 0;
 	let startHeight = 0;
 	let moved = false;
-	
+
 	const resetSheet = () => {
 		sheetHeight.value = undefined;
 		dragOffset.value = 0;
