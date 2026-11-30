@@ -1,8 +1,10 @@
 import type { VoiceErrorMessages } from '@/types/voice';
 import { propsFactory } from '@/utils/propsFactory';
+import { makeSizeProps } from '@/use/size';
 import type { ExtractPropTypes, PropType } from 'vue';
 
 export const makeVoiceMessageProps = propsFactory({
+	...makeSizeProps({ size: 'l' }),
 	src: { type: [String, Object] as PropType<string | Blob>, required: true },
 	waveform: { type: Array as PropType<readonly number[]>, default: () => [] },
 	autoWaveform: { type: Boolean, default: true },

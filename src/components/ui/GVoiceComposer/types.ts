@@ -1,9 +1,13 @@
 import { propsFactory } from '@/utils/propsFactory';
-import { makeVoiceRecorderProps } from '../GVoiceRecorder/types';
+import {
+	makeVoiceRecorderProps,
+	type GVoiceRecorderLayout
+} from '../GVoiceRecorder/types';
 import type { VoiceRecording } from '@/use/voiceRecorder';
 import type { ExtractPropTypes, PropType } from 'vue';
 export const makeVoiceComposerProps = propsFactory({
 	...makeVoiceRecorderProps(),
+	recorderLayout: Object as PropType<GVoiceRecorderLayout>,
 	modelValue: {
 		type: Object as PropType<VoiceRecording | null>,
 		default: null

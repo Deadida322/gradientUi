@@ -5,9 +5,11 @@ import limitCode from './limit.vue?raw';
 import States from './states.vue';
 import statesCode from './states.vue?raw';
 import Control from './control.vue';
-import Material from './material.vue';
-import materialCode from './material.vue?raw';
 import controlCode from './control.vue?raw';
+import Layout from './layout.vue';
+import layoutCode from './layout.vue?raw';
+import Waveform from './waveform.vue';
+import waveformCode from './waveform.vue?raw';
 import type { DocsLiveExample } from '@docs/types';
 import { toPublicExampleCode } from '@docs/utils/code';
 
@@ -19,10 +21,16 @@ export const voiceRecorderUsageExample: DocsLiveExample = {
 };
 export const voiceRecorderExamples: DocsLiveExample[] = [
 	{
-		id: 'voice-recorder-material',
-		label: 'Reactive material',
-		component: Material,
-		code: toPublicExampleCode(materialCode)
+		id: 'voice-recorder-layout',
+		label: 'Recording layout',
+		component: Layout,
+		code: toPublicExampleCode(layoutCode)
+	},
+	{
+		id: 'voice-recorder-waveform',
+		label: 'Waveform appearance',
+		component: Waveform,
+		code: toPublicExampleCode(waveformCode)
 	},
 	{
 		id: 'voice-recorder-limit',

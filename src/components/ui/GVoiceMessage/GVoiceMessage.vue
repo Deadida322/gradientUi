@@ -78,7 +78,7 @@
 				variant="text"
 				is-icon-button
 				rounded
-				size="l"
+				:size="props.size"
 				:gradient-icon="false"
 				:disabled="props.disabled || !source"
 				:aria-busy="starting || state === 'loading'"
@@ -155,7 +155,10 @@
 			position: relative;
 			flex: 1;
 			min-width: 0;
-			height: var(--g-token-voice-track-height);
+			height: var(
+				--g-voice-waveform-height,
+				var(--g-token-voice-track-height)
+			);
 		}
 
 		&__seek {
@@ -180,10 +183,6 @@
 			border-radius: var(--g-token-space-1);
 			outline: 2px solid var(--g-token-color-primary);
 			outline-offset: 2px;
-		}
-
-		:deep(.g-voice-message__button) {
-			@include voice.control;
 		}
 
 		&__time {

@@ -197,6 +197,7 @@ export { GVoiceRecorder } from '@/components/ui/GVoiceRecorder';
 export { GVoiceMessage } from '@/components/ui/GVoiceMessage';
 export type { GVoiceMessageProps } from '@/components/ui/GVoiceMessage';
 export type {
+	GVoiceRecorderLayout,
 	GVoiceRecorderProps,
 	VoiceRecording
 } from '@/components/ui/GVoiceRecorder';

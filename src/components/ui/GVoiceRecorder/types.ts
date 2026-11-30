@@ -1,10 +1,26 @@
 import type { VoiceErrorMessages } from '@/types/voice';
 import { propsFactory } from '@/utils/propsFactory';
+import { makeSizeProps } from '@/use/size';
 import type { ExtractPropTypes, PropType } from 'vue';
 export type { VoiceRecording } from '@/use/voiceRecorder';
 
+export interface GVoiceRecorderLayout {
+	recordButton?: boolean;
+	waveform?: boolean;
+	duration?: boolean;
+	cancelButton?: boolean;
+	halos?: boolean;
+	error?: boolean;
+}
+
 export const makeVoiceRecorderProps = propsFactory({
+	...makeSizeProps(),
 	disabled: Boolean,
+	waveformBars: Number,
+	layout: {
+		type: Object as PropType<GVoiceRecorderLayout>,
+		default: () => ({})
+	},
 	errorMessages: {
 		type: Object as PropType<VoiceErrorMessages>,
 		default: () => ({})

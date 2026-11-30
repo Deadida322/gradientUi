@@ -31,6 +31,24 @@ export const voiceComposerApi: DocsComponentApi = {
 	description: voiceComposerCatalog.description,
 	props: [
 		{
+			name: 'size',
+			type: "'s' | 'm' | 'l' | 'xl'",
+			defaultValue: "'m'",
+			description: 'Size of the composer buttons.'
+		},
+		{
+			name: 'waveformBars',
+			type: 'number',
+			defaultValue: '33',
+			description: 'Number of live bars at a track width of 240px.'
+		},
+		{
+			name: 'recorderLayout',
+			type: 'GVoiceRecorderLayout',
+			description:
+				'Controls which elements the recorder shows. Takes precedence over layout when both are supplied.'
+		},
+		{
 			name: 'modelValue',
 			type: 'VoiceRecording | null',
 			defaultValue: 'null',

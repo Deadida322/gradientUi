@@ -33,6 +33,12 @@ export const voiceMessageApi: DocsComponentApi = {
 	description: voiceMessageCatalog.description,
 	props: [
 		{
+			name: 'size',
+			type: "'s' | 'm' | 'l' | 'xl'",
+			defaultValue: "'l'",
+			description: 'Size of the playback button.'
+		},
+		{
 			name: 'autoWaveform',
 			type: 'boolean',
 			defaultValue: 'true',
@@ -117,6 +123,18 @@ export const voiceMessageApi: DocsComponentApi = {
 			}
 		]),
 	cssVariables: [
+		{
+			name: '--g-voice-waveform-bar-width',
+			type: 'CSS length',
+			defaultValue: '3px',
+			description: 'Thickness of each playback waveform bar.'
+		},
+		{
+			name: '--g-voice-waveform-height',
+			type: 'CSS length',
+			defaultValue: 'var(--g-token-voice-track-height)',
+			description: 'Height of the playback waveform track.'
+		},
 		{
 			name: '--g-voice-message-width',
 			type: 'CSS length',

@@ -58,6 +58,7 @@
 				<g-voice-message
 					ref="player"
 					class="g-voice-composer__message"
+					:size="props.size"
 					:src="draft.blob"
 					:waveform="draft.waveform"
 					:duration="draft.duration"
@@ -70,7 +71,7 @@
 				<g-button
 					class="g-voice-composer__action"
 					variant="text"
-					size="l"
+					:size="props.size"
 					is-icon-button
 					rounded
 					icon-button="delete-outline"
@@ -84,6 +85,9 @@
 				v-else
 				ref="recorder"
 				class="g-voice-composer__recorder"
+				:size="props.size"
+				:waveform-bars="props.waveformBars"
+				:layout="props.recorderLayout ?? props.layout"
 				:disabled="disabled"
 				:max-duration="props.maxDuration"
 				:label="props.label"
@@ -99,7 +103,7 @@
 		<g-button
 			class="g-voice-composer__action"
 			variant="tonal"
-			size="l"
+			:size="props.size"
 			is-icon-button
 			rounded
 			:gradient-icon="false"
@@ -116,8 +120,6 @@
 	</div>
 </template>
 <style scoped lang="scss">
-	@use '@/styles/mixins/voice' as voice;
-
 	.g-voice-composer {
 		display: flex;
 		gap: var(--g-token-voice-gap);
@@ -140,10 +142,6 @@
 			flex: 1;
 			width: 100%;
 			min-width: 0;
-		}
-
-		:deep(.g-voice-composer__action) {
-			@include voice.control;
 		}
 	}
 </style>

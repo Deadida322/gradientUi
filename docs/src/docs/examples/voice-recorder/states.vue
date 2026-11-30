@@ -15,10 +15,10 @@
 			label="Start a voice note"
 			stop-label="Finish voice note"
 			cancel-label="Discard take"
-			style="--g-voice-recorder-size: 56px" />
+			size="xl" />
 		<p class="docs-component-detail__note">
 			Disabling the control during capture discards the take. The button
-			diameter is customised with a CSS variable.
+			diameter is set with the size prop.
 		</p>
 	</div>
 </template>

@@ -12,10 +12,22 @@
 	import { useVoiceRecorder, type VoiceRecording } from '@/use/voiceRecorder';
 	import { makeVoiceRecorderProps } from './types';
 
-	const root = ref<HTMLDivElement>();
+	const trigger = ref<HTMLDivElement>();
 	const focus = () =>
-		root.value?.querySelector<HTMLButtonElement>('button')?.focus();
+		trigger.value?.querySelector<HTMLButtonElement>('button')?.focus();
 	const props = defineProps(makeVoiceRecorderProps());
+	const layout = computed(() => ({
+		recordButton: props.layout.recordButton !== false,
+		waveform: props.layout.waveform !== false,
+		duration: props.layout.duration !== false,
+		cancelButton: props.layout.cancelButton !== false,
+		halos: props.layout.halos !== false,
+		error: props.layout.error !== false
+	}));
+	const hasControls = computed(() => {
+		const { recordButton, waveform, duration, cancelButton } = layout.value;
+		return recordButton || waveform || duration || cancelButton;
+	});
 	const emit = defineEmits<{
 		record: [recording: VoiceRecording];
 		error: [error: VoiceError];
@@ -32,28 +44,22 @@
 		append: appendWaveform,
 		reset: resetWaveform
 	} = useVoiceWaveform();
-	const reactiveMorph: GradientMorphOptions = {
+	const morphOptions: GradientMorphOptions = {
 		mode: 'reactive',
-		blobCount: 6,
+		blobCount: 8,
 		blur: 2,
-		contrast: 0.9,
-		blendMode: 'normal',
-		duration: 9200,
-		opacity: 0.9,
+		contrast: 25,
+		blendMode: 'hard-light',
+		scale: 1.4,
+		opacity: 0.8,
 		motion: {
 			intensity: 2.5,
 			movement: 3,
-			pulse: 0.3,
-			speed: 1,
+			pulse: 0.4,
+			speed: 2,
 			attack: 100,
 			release: 180
 		}
-	};
-	const idleMorph: GradientMorphOptions = {
-		...reactiveMorph,
-		mode: 'auto',
-		duration: 18000,
-		opacity: 0.5
 	};
 	const { state, elapsed, start, stop, cancel } = useVoiceRecorder({
 		maxDuration: () => props.maxDuration,
@@ -68,6 +74,9 @@
 		}
 	});
 	const isRecording = computed(() => state.value === 'recording');
+	const morphInput = computed(() => ({
+		energy: isRecording.value ? energy.value : 0
+	}));
 	const isBusy = computed(
 		() => state.value === 'requesting' || state.value === 'stopping'
 	);
@@ -114,43 +123,51 @@
 
 <template>
 	<div
-		ref="root"
 		class="g-voice-recorder"
-		:class="{ 'g-voice-recorder_recording': isRecording }">
-		<div class="g-voice-recorder__controls">
-			<g-button
-				class="g-voice-recorder__button"
-				variant="glass"
-				:backdrop-blur="2"
-				:gradient-icon="false"
-				:morph-options="isRecording ? reactiveMorph : idleMorph"
-				:morph-input="{ energy }"
-				rounded
-				size="l"
-				is-icon-button
-				:disabled="props.disabled || isBusy"
-				:aria-label="isRecording ? props.stopLabel : props.label"
-				:aria-pressed="isRecording"
-				:aria-busy="isBusy"
-				@click="toggle">
-				<g-voice-activity v-if="isBusy" />
-				<g-icon
-					v-else
-					:icon="isRecording ? 'stop' : 'microphone'"
-					:size="18"
-					class="g-voice-recorder__icon" />
-			</g-button>
+		:class="{
+			'g-voice-recorder_recording': isRecording,
+			'g-voice-recorder_show-halos': isRecording && layout.halos
+		}">
+		<div
+			v-if="hasControls"
+			class="g-voice-recorder__controls">
+			<div
+				v-if="layout.recordButton"
+				ref="trigger"
+				class="g-voice-recorder__trigger"
+				:style="{ '--g-voice-recorder-energy': energy }">
+				<g-button
+					class="g-voice-recorder__button"
+					variant="glass"
+					:backdrop-blur="2"
+					:gradient-icon="false"
+					:morph-options="morphOptions"
+					:morph-input="morphInput"
+					rounded
+					:size="props.size"
+					is-icon-button
+					:disabled="props.disabled || isBusy"
+					:aria-label="isRecording ? props.stopLabel : props.label"
+					:aria-pressed="isRecording"
+					:aria-busy="isBusy"
+					@click="toggle">
+					<g-voice-activity v-if="isBusy" />
+					<g-icon
+						v-else
+						:icon="isRecording ? 'stop' : 'microphone'"
+						:size="18"
+						class="g-voice-recorder__icon" />
+				</g-button>
+			</div>
 			<g-voice-waveform
+				v-if="layout.waveform"
 				class="g-voice-recorder__waveform"
+				:bar-count="props.waveformBars"
 				:samples="samples"
 				:total-samples="totalSamples"
 				live />
 			<span
-				class="g-voice-recorder__status"
-				role="status">
-				{{ statusText }}
-			</span>
-			<span
+				v-if="layout.duration"
 				class="g-voice-recorder__time"
 				aria-label="Recording duration"
 				>{{ formatVoiceTime(elapsed)
@@ -159,10 +176,11 @@
 				></span
 			>
 			<g-button
+				v-if="layout.cancelButton"
 				class="g-voice-recorder__cancel"
 				is-icon-button
 				rounded
-				size="l"
+				:size="props.size"
 				icon-button="delete-outline"
 				:gradient-icon="false"
 				:disabled="
@@ -174,7 +192,12 @@
 				@click="discard" />
 		</div>
 		<span
-			v-if="errorText"
+			class="g-voice-recorder__status"
+			role="status">
+			{{ statusText }}
+		</span>
+		<span
+			v-if="layout.error && errorText"
 			class="g-voice-recorder__error"
 			role="alert"
 			>{{ errorText }}</span
@@ -186,8 +209,6 @@
 	@use '@/styles/mixins/voice' as voice;
 
 	.g-voice-recorder {
-		--g-voice-recorder-size: var(--g-token-voice-control-size);
-
 		display: inline-flex;
 		flex-direction: column;
 		gap: var(--g-token-voice-gap);
@@ -207,13 +228,56 @@
 			max-width: 100%;
 		}
 
+		&__trigger {
+			isolation: isolate;
+			position: relative;
+			flex: none;
+		}
+
+		&_show-halos &__trigger {
+			&::before,
+			&::after {
+				pointer-events: none;
+				content: '';
+
+				position: absolute;
+				z-index: -1;
+				inset: 0;
+
+				border-radius: 50%;
+
+				background-color: var(--g-token-voice-wave-color);
+
+				transition: transform 100ms ease-out;
+			}
+
+			&::before {
+				transform: scale(
+					calc(1.12 + var(--g-voice-recorder-energy) * 0.12)
+				);
+				opacity: 0.12;
+			}
+
+			&::after {
+				transform: scale(
+					calc(1.21 + var(--g-voice-recorder-energy) * 0.2)
+				);
+				opacity: 0.07;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				&::before,
+				&::after {
+					--g-voice-recorder-energy: 0;
+
+					transition: none;
+				}
+			}
+		}
+
 		&__waveform {
 			flex: 1 1 auto;
 			width: var(--g-voice-recorder-waveform-width, 240px);
-		}
-
-		:deep(.g-voice-recorder__cancel) {
-			@include voice.control;
 		}
 
 		:deep(.g-voice-recorder__button) {
@@ -223,22 +287,7 @@
 			--g-glass-surface-bottom-opacity: 3%;
 
 			position: relative;
-
 			overflow: hidden;
-
-			width: calc(
-				var(--g-voice-recorder-size) - var(
-						--g-gradient-border-left,
-						0px
-					) - var(--g-gradient-border-right, 0px)
-			);
-			height: calc(
-				var(--g-voice-recorder-size) - var(
-						--g-gradient-border-top,
-						0px
-					) - var(--g-gradient-border-bottom, 0px)
-			);
-			padding: 0;
 			border-radius: 50%;
 		}
 
