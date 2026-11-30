@@ -1,3 +1,4 @@
+@use './components/voice' as voice;
 @use './components/action' as action;
 @use './components/field' as field;
 @use './components/check' as check;
@@ -7,6 +8,7 @@
 @use './components/material' as material;
 
 @mixin register-component-tokens() {
+	@include voice.register-voice-component-tokens();
 	@include action.register-action-component-tokens();
 	@include field.register-field-component-tokens();
 	@include check.register-check-component-tokens();

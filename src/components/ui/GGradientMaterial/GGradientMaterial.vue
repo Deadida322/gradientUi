@@ -44,6 +44,7 @@
 		dropShadow: () => props.dropShadowOptions,
 		animation: () => props.animationOptions,
 		morph: () => props.morphOptions ?? props.morph,
+		morphInput: () => props.morphInput,
 		borderRadius: () => props.borderRadius,
 		padding: () => props.padding
 	});
@@ -77,7 +78,7 @@
 		surface-fill="transparent">
 		<span class="g-gradient-material__surface">
 			<span
-				v-if="morphEnabled && variant === 'gradient'"
+				v-if="morphEnabled"
 				class="g-gradient-material__morph"
 				aria-hidden="true">
 				<span

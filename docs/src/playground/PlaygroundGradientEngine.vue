@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import PlaygroundReactiveMorph from './PlaygroundReactiveMorph.vue';
+	import PlaygroundVoiceRecorder from './PlaygroundVoiceRecorder.vue';
 	import { computed, onMounted, ref, watch, type CSSProperties } from 'vue';
 	import DocsCode from '@docs/components/DocsCode.vue';
 	import { GExpansion } from '@/components';
@@ -521,6 +523,8 @@ const animationCss = toGradientAnimationCSS({
 
 <template>
 	<section class="gradient-engine">
+		<playground-reactive-morph />
+		<playground-voice-recorder />
 		<div class="gradient-engine__intro">
 			<g-text
 				type="h-5"

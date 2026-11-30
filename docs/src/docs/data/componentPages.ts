@@ -1,7 +1,13 @@
+import { voiceComposerPage } from './voiceComposer';
 import { fileComponentPages } from './fileComponents';
+import { voiceRecorderPage } from './voiceRecorder';
+import { voiceMessagePage } from './voiceMessage';
 import type { DocsComponentPageMeta, DocsLiveExample } from '@docs/types';
 
 const componentPages: DocsComponentPageMeta[] = [
+	voiceComposerPage,
+	voiceMessagePage,
+	voiceRecorderPage,
 	{
 		id: 'spacer',
 		usage: {
@@ -466,6 +472,9 @@ type ExamplesModule = Record<
 >;
 
 const exampleLoaders: Record<string, () => Promise<ExamplesModule>> = {
+	'voice-composer': () => import('@docs/examples/voice-composer'),
+	'voice-message': () => import('@docs/examples/voice-message'),
+	'voice-recorder': () => import('@docs/examples/voice-recorder'),
 	'file-input': () => import('@docs/examples/file-input'),
 	'image-input': () => import('@docs/examples/image-input'),
 	'file-dropzone': () => import('@docs/examples/file-dropzone'),

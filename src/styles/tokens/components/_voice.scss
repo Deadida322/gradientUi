@@ -1,0 +1,10 @@
+@mixin register-voice-component-tokens() {
+	--g-token-voice-width: 360px;
+	--g-token-voice-control-size: 44px;
+	--g-token-voice-track-height: 44px;
+	--g-token-voice-gap: var(--g-token-space-2);
+	--g-token-voice-time-width: 10ch;
+	--g-token-voice-time-font-size: var(--g-token-font-size-xs);
+	--g-token-voice-wave-color: var(--g-token-color-primary);
+	--g-token-voice-wave-muted-color: var(--g-token-color-on-surface);
+}

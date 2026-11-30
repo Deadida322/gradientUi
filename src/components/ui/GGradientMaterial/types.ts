@@ -1,3 +1,4 @@
+import type { GradientMorphInput } from '@/theme';
 import type { Placement, StringeredNumber } from '@/types/CommonTypes';
 import type {
 	GradientAnimationOptions,
@@ -54,6 +55,7 @@ export const makeGradientMaterialProps = propsFactory({
 	animationOptions: Object as PropType<GradientAnimationOptions>,
 	shadowOptions: Object as PropType<GradientShadowOptions>,
 	dropShadowOptions: Object as PropType<GradientShadowOptions>,
+	morphInput: Object as PropType<Partial<GradientMorphInput>>,
 	morphOptions: Object as PropType<GradientMorphOptions>
 });
 

@@ -317,7 +317,7 @@ ${selector}__blob {
 	filter: blur(var(--g-gradient-morph-blur));
 	border-radius: 999px;
 	background: radial-gradient(circle, var(--g-gradient-morph-blob-color) 0%, transparent 72%);
-	animation: var(--g-gradient-morph-animation) var(--g-gradient-morph-duration, 9000ms) ease-in-out infinite alternate;
+	animation: ${options.mode && options.mode !== 'auto' ? 'none' : 'var(--g-gradient-morph-animation) var(--g-gradient-morph-duration, 9000ms) ease-in-out infinite alternate'};
 }
 
 ${blobs

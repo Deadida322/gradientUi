@@ -1,3 +1,4 @@
+import type { GradientMorphInput } from '@/theme';
 import type { GGradienStates } from '@/components/ui/GGradient/types';
 import type {
 	GradientAnimationOptions,
@@ -24,6 +25,7 @@ export interface MaterialSurfaceProps extends GlassProps {
 	shadow?: boolean;
 	dropShadow?: boolean;
 	morph?: boolean;
+	morphInput?: Partial<GradientMorphInput>;
 	animationOptions?: GradientAnimationOptions;
 	shadowOptions?: GradientShadowOptions;
 	dropShadowOptions?: GradientShadowOptions;

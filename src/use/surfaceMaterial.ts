@@ -1,3 +1,4 @@
+import type { GradientMorphInput } from '@/theme';
 import type {
 	GradientAnimationOptions,
 	GradientMorphOptions,
@@ -11,6 +12,7 @@ import { useMaterial, type UseMaterialOptions } from './material';
 import type { GradientMaterialKind } from './gradientMaterial';
 
 export interface SurfaceMaterialProps {
+	morphInput?: MaybeRefOrGetter<Partial<GradientMorphInput> | undefined>;
 	gradientRecipe?: MaybeRefOrGetter<GradientTokenRecipe | undefined>;
 	shadow?: MaybeRefOrGetter<boolean | undefined>;
 	dropShadow?: MaybeRefOrGetter<boolean | undefined>;
@@ -79,6 +81,7 @@ export const useSurfaceMaterial = (
 				? toValue(props.animationOptions)
 				: undefined,
 		morph: resolvedMorph,
+		morphInput: () => toValue(props.morphInput),
 		options: options.options
 	});
 

@@ -1,0 +1,35 @@
+@mixin time {
+	flex: 0 0 auto;
+
+	min-width: var(--g-token-voice-time-width);
+
+	font-size: var(--g-token-voice-time-font-size);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+
+@mixin control {
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	width: calc(
+		var(--g-token-voice-control-size) - var(
+				--g-gradient-border-left,
+				0px
+			) - var(--g-gradient-border-right, 0px)
+	);
+	height: calc(
+		var(--g-token-voice-control-size) - var(
+				--g-gradient-border-top,
+				0px
+			) - var(--g-gradient-border-bottom, 0px)
+	);
+}
+
+@mixin busy {
+	animation: g-voice-spin 1s linear infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}

@@ -1,3 +1,4 @@
+import type { GradientMorphInput } from '@/theme';
 import type { Sizes } from '@/types/CommonTypes';
 import type { GGradienStates } from '@/components/ui/GGradient/types';
 import { makeSizeProps, useSize } from '@/use/size';
@@ -29,6 +30,7 @@ export interface ActionSurfaceProps extends SurfaceProps {
 	activeVariant?: GVariant;
 	gradientRecipe?: GradientTokenRecipe;
 	morph?: boolean;
+	morphInput?: Partial<GradientMorphInput>;
 	shadowOptions?: GradientShadowOptions;
 	dropShadowOptions?: GradientShadowOptions;
 	animationOptions?: GradientAnimationOptions;
@@ -53,6 +55,7 @@ export const makeActionSurfaceProps = propsFactory({
 	shadowOptions: Object as PropType<GradientShadowOptions>,
 	dropShadowOptions: Object as PropType<GradientShadowOptions>,
 	animationOptions: Object as PropType<GradientAnimationOptions>,
+	morphInput: Object as PropType<Partial<GradientMorphInput>>,
 	morphOptions: Object as PropType<GradientMorphOptions>
 });
 

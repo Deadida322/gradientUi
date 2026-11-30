@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { computed, ref } from 'vue';
+	import { computed, ref, useAttrs } from 'vue';
 	import { GTransition } from '@/components/transitions';
 	import { useAppendTarget } from '@/use/appendTarget';
 	import { useBodyScrollLock } from '@/use/bodyScrollLock';
@@ -9,6 +9,8 @@
 	import { makeBaseOverlayProps } from './types';
 	import { onClientMounted } from '@/ssr/use';
 
+	defineOptions({ inheritAttrs: false });
+	const attrs = useAttrs();
 	const props = defineProps(makeBaseOverlayProps());
 	const emit = defineEmits<{
 		'update:modelValue': [value: boolean];
@@ -96,7 +98,7 @@
 				v-if="open"
 				ref="rootRef"
 				class="base-overlay"
-				:class="overlayClasses"
+				:class="[overlayClasses, attrs.class]"
 				:style="rootStyle"
 				@pointerdown.self="bringToFront">
 				<div
@@ -129,7 +131,7 @@
 			v-if="open"
 			ref="rootRef"
 			class="base-overlay"
-			:class="overlayClasses"
+			:class="[overlayClasses, attrs.class]"
 			:style="rootStyle"
 			@pointerdown.self="bringToFront">
 			<div

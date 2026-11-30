@@ -1,3 +1,4 @@
+import type { GradientMorphControllerOptions } from './effects/morphController';
 import type { ColorShade } from './palette';
 
 export type GradientDirection = number | string;
@@ -80,6 +81,8 @@ export const DEFAULT_GRADIENT_MORPH_BLEND_MODE =
 	'hard-light' satisfies GradientMorphBlendMode;
 
 export interface GradientMorphOptions {
+	mode?: 'auto' | 'reactive' | 'controlled';
+	motion?: Omit<GradientMorphControllerOptions, 'mode'>;
 	id?: string;
 	preset?: GradientMorphPreset;
 	blendMode?: GradientMorphBlendMode;

@@ -7,6 +7,8 @@ import persistentCode from './persistent.vue?raw';
 import Fullscreen from './fullscreen.vue';
 import fullscreenCode from './fullscreen.vue?raw';
 import Sizes from './sizes.vue';
+import Mobile from './mobile.vue';
+import mobileCode from './mobile.vue?raw';
 import sizesCode from './sizes.vue?raw';
 import type { DocsLiveExample } from '@docs/types';
 import { toPublicExampleCode } from '@docs/utils/code';
@@ -19,6 +21,12 @@ export const modalUsageExample: DocsLiveExample = {
 };
 
 export const modalExamples: DocsLiveExample[] = [
+	{
+		id: 'mobile',
+		label: 'Mobile bottom sheet',
+		component: Mobile,
+		code: toPublicExampleCode(mobileCode)
+	},
 	{
 		id: 'actions',
 		label: 'Actions',
