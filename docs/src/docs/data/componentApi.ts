@@ -1,4 +1,7 @@
+import { voiceComposerApi, voiceComposerCatalog } from './voiceComposer';
 import { fileComponentApi, fileComponentCatalog } from './fileComponents';
+import { voiceRecorderApi, voiceRecorderCatalog } from './voiceRecorder';
+import { voiceMessageApi, voiceMessageCatalog } from './voiceMessage';
 import type {
 	DocsExampleTab,
 	DocsPropRow,
@@ -68,6 +71,9 @@ export interface DocsComponentCatalogItem {
 }
 
 export const componentCatalog: DocsComponentCatalogItem[] = [
+	voiceComposerCatalog,
+	voiceMessageCatalog,
+	voiceRecorderCatalog,
 	{
 		id: 'spacer',
 		title: 'GSpacer',
@@ -1433,6 +1439,9 @@ const materialFrameApiProps: DocsPropRow[] = [
 ];
 
 export const componentApi: DocsComponentApi[] = [
+	voiceComposerApi,
+	voiceMessageApi,
+	voiceRecorderApi,
 	{
 		id: 'spacer',
 		title: 'GSpacer',
@@ -1902,6 +1911,19 @@ export const componentApi: DocsComponentApi[] = [
 		description:
 			'Action surface for primary, secondary and icon actions with gradient-aware states.',
 		props: [
+			{
+				name: 'morphInput',
+				type: 'Partial<GradientMorphInput>',
+				description:
+					'Live energy (0-1) and x/y tilt (-1 to 1) for reactive or controlled material morph. Keep outside morphOptions to avoid regenerating the material.'
+			},
+			{
+				name: 'gradientIcon',
+				type: 'boolean',
+				defaultValue: 'true',
+				description:
+					'Applies the gradient treatment to icons. Set false for solid-color icons.'
+			},
 			{
 				name: 'to',
 				type: 'RouterTo (string | route object)',
@@ -4594,6 +4616,13 @@ export const componentApi: DocsComponentApi[] = [
 				type: 'number | string',
 				defaultValue: "'min(92vw, 720px)'",
 				description: 'Maximum dialog width.'
+			},
+			{
+				name: 'mobileSheet',
+				type: 'boolean',
+				defaultValue: 'true',
+				description:
+					'Uses a swipe-to-dismiss bottom sheet up to 600px wide. Fullscreen mode keeps its own layout.'
 			},
 			{
 				name: 'fullscreen',

@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import { componentCatalog } from '@docs/data/componentApi';
+import { gradientEnginePages } from '@docs/data/gradientEngine';
 
 interface DocsSeoEntry {
 	title: string;
@@ -29,11 +30,12 @@ const pageSeo: Record<string, DocsSeoEntry> = {
 		description:
 			'Explore Gradient UI color, gradient, typography, icon, spacing and component tokens for light and dark themes.'
 	},
-	'/docs/gradient-engine': {
-		title: 'Gradient engine',
-		description:
-			'Generate deterministic CSS, SVG, canvas, shadow and Material gradient outputs from a shared framework-independent model.'
-	},
+	...Object.fromEntries(
+		gradientEnginePages.map(({ to, title, description }) => [
+			to,
+			{ title, description }
+		])
+	),
 	'/docs/components': {
 		title: 'Vue components',
 		description:

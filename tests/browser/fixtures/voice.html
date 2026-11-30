@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<link
+			rel="stylesheet"
+			href="/dist/style.css" />
+		<link
+			rel="stylesheet"
+			href="/node_modules/@mdi/font/css/materialdesignicons.min.css" />
+		<script type="importmap">
+			{
+				"imports": {
+					"@mdi/js": "/node_modules/@mdi/js/mdi.js",
+					"vue-demi": "/node_modules/@floating-ui/vue/node_modules/vue-demi/lib/index.mjs",
+					"vue": "/node_modules/vue/dist/vue.esm-browser.js",
+					"@gradient-ui/gradient-engine": "/packages/gradient-engine/dist/index.mjs",
+					"@floating-ui/vue": "/node_modules/@floating-ui/vue/dist/floating-ui.vue.mjs",
+					"@floating-ui/dom": "/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs",
+					"@floating-ui/core": "/node_modules/@floating-ui/core/dist/floating-ui.core.mjs",
+					"@floating-ui/utils": "/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs",
+					"@floating-ui/utils/dom": "/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs"
+				}
+			}
+		</script>
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1" />
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module">
+			import { createApp, h, ref, shallowRef } from 'vue';
+			import { makeVoiceTestAudio } from './voice-audio.mjs';
+			import GVoiceComposer from '/dist/components/GVoiceComposer.mjs';
+			import GVoiceMessage from '/dist/components/GVoiceMessage.mjs';
+			import {
+				vGradientIcon,
+				vGradientText,
+				vRipple
+			} from '/dist/directives.mjs';
+
+			const nativeGetUserMedia = navigator.mediaDevices.getUserMedia.bind(
+				navigator.mediaDevices
+			);
+			const tracks = [];
+			let denied = false;
+			let retainDraft = false;
+			navigator.mediaDevices.getUserMedia = async (constraints) => {
+				if (denied)
+					throw new DOMException('Denied by test', 'NotAllowedError');
+				const stream = await nativeGetUserMedia(constraints);
+				tracks.push(...stream.getTracks());
+				return stream;
+			};
+			const created = [],
+				revoked = [];
+			const createURL = URL.createObjectURL.bind(URL),
+				revokeURL = URL.revokeObjectURL.bind(URL);
+			URL.createObjectURL = (blob) => {
+				const url = createURL(blob);
+				created.push(url);
+				return url;
+			};
+			URL.revokeObjectURL = (url) => {
+				revoked.push(url);
+				revokeURL(url);
+			};
+			const wav = (seconds) =>
+				new Blob([makeVoiceTestAudio(seconds)], { type: 'audio/wav' });
+			const waveforms = [],
+				waveformErrors = [];
+			const duplicate = ref(false);
+			let waveformFetches = 0;
+			const nativeFetch = window.fetch.bind(window);
+			window.fetch = (input, options) => {
+				if (String(input).includes('/voice-test.wav'))
+					waveformFetches++;
+				return nativeFetch(input, options);
+			};
+			const draft = ref(null),
+				sending = ref(false),
+				source = shallowRef('/voice-test.wav'),
+				duration = ref(0),
+				player = ref();
+			const errors = [],
+				sent = [];
+			const app = createApp({
+				setup: () => () =>
+					h('main', { style: 'padding:16px' }, [
+						h(GVoiceComposer, {
+							modelValue: draft.value,
+							'onUpdate:modelValue': (value) =>
+								(draft.value = value),
+							sending: sending.value,
+							maxDuration: 30,
+							onError: (error) => errors.push(error.code),
+							onSend: (recording) => {
+								sent.push(recording);
+								if (!retainDraft) draft.value = null;
+							}
+						}),
+						h(
+							'div',
+							{ id: 'sample', style: 'margin-top:24px' },
+							h(GVoiceMessage, {
+								ref: player,
+								src: source.value,
+								duration: duration.value,
+								onWaveformReady: (waveform) =>
+									waveforms.push(waveform),
+								onWaveformError: (error) =>
+									waveformErrors.push(error.message),
+								onError: (error) => errors.push(error.code)
+							})
+						),
+						duplicate.value
+							? h(GVoiceMessage, {
+									src: '/voice-test.wav',
+									onWaveformReady: (waveform) =>
+										waveforms.push(waveform)
+								})
+							: null
+					])
+			});
+			app.directive('gradient-icon', vGradientIcon);
+			app.directive('gradient-text', vGradientText);
+			app.directive('ripple', vRipple);
+			app.mount('#app');
+			window.voiceTest = {
+				waveforms,
+				waveformErrors,
+				get waveformFetches() {
+					return waveformFetches;
+				},
+				duplicate: () => (duplicate.value = true),
+				cors: () => {
+					source.value = `http://localhost:${location.port}/voice-test.wav`;
+					duration.value = 8;
+				},
+				tracks,
+				created,
+				revoked,
+				errors,
+				sent,
+				player,
+				deny: (value) => (denied = value),
+				retain: (value) => (retainDraft = value),
+				clear: () => (draft.value = null),
+				lock: (value) => (sending.value = value),
+				replace: () => {
+					source.value = wav(4);
+					duration.value = 4;
+				},
+				bad: () => {
+					source.value = new Blob(['bad'], { type: 'audio/wav' });
+					duration.value = 0;
+				},
+				unmount: () => app.unmount()
+			};
+		</script>
+	</body>
+</html>

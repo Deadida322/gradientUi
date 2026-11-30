@@ -99,6 +99,7 @@
 			v-if="props.label || slots.label || props.collapsible"
 			class="g-nav-group__header"
 			:type="props.collapsible ? 'button' : undefined"
+			:aria-expanded="props.collapsible ? open : undefined"
 			:disabled="props.collapsible ? props.disabled : undefined"
 			@click="toggle">
 			<span class="g-nav-group__label">

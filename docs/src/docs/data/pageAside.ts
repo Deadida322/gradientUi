@@ -1,3 +1,5 @@
+import { gradientEnginePages } from './gradientEngine';
+
 export interface DocsPageAsideItem {
 	label: string;
 	href: string;
@@ -30,16 +32,9 @@ export const docsPageAside: Record<string, DocsPageAsideItem[]> = {
 		{ label: 'Icons', href: '#icons' },
 		{ label: 'Common tokens', href: '#common-tokens' }
 	],
-	'/docs/gradient-engine': [
-		{ label: 'Overview', href: '#overview' },
-		{ label: 'Workflow', href: '#workflow' },
-		{ label: 'API layers', href: '#api-layers' },
-		{ label: 'Material integration', href: '#material-integration' },
-		{ label: 'Playground', href: '#playground' },
-		{ label: 'API surface', href: '#api' },
-		{ label: 'Recipes', href: '#recipes' },
-		{ label: 'Formats', href: '#formats' }
-	],
+	...Object.fromEntries(
+		gradientEnginePages.map(({ to, anchors }) => [to, anchors])
+	),
 	'/docs/components': [
 		{ label: 'Using components', href: '#using-components' },
 		{ label: 'Component groups', href: '#component-groups' },

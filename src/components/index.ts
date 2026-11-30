@@ -193,3 +193,20 @@ export type { GFileDropzoneProps } from '@/components/ui/GFileDropzone';
 
 export { GImageDropzone } from '@/components/ui/GImageDropzone';
 export type { GImageDropzoneProps } from '@/components/ui/GImageDropzone';
+export { GVoiceRecorder } from '@/components/ui/GVoiceRecorder';
+export { GVoiceMessage } from '@/components/ui/GVoiceMessage';
+export type { GVoiceMessageProps } from '@/components/ui/GVoiceMessage';
+export type {
+	GVoiceRecorderLayout,
+	GVoiceRecorderProps,
+	VoiceRecording
+} from '@/components/ui/GVoiceRecorder';
+
+export { GVoiceComposer } from '@/components/ui/GVoiceComposer';
+export type { GVoiceComposerProps } from '@/components/ui/GVoiceComposer';
+export { VoiceError } from '@/types/voice';
+export type {
+	VoiceErrorCode,
+	VoiceErrorMessages,
+	VoicePlaybackState
+} from '@/types/voice';

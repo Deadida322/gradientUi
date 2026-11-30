@@ -62,7 +62,7 @@ export const runCommand = async (
 	}
 
 	if (command === 'apply-main-gradient') {
-		const count = applyMainGradientToSelection(tokens);
+		const count = await applyMainGradientToSelection(tokens);
 		postMessage({
 			command,
 			message: `Applied gradient to ${count} selected layers.`,
@@ -72,7 +72,7 @@ export const runCommand = async (
 	}
 
 	if (command === 'apply-current-gradient') {
-		const count = applyCurrentGradientToSelection(
+		const count = await applyCurrentGradientToSelection(
 			message.settings.generator
 		);
 		postMessage({
@@ -84,7 +84,7 @@ export const runCommand = async (
 	}
 
 	if (command === 'apply-current-stroke') {
-		const count = applyCurrentGradientStrokeToSelection(
+		const count = await applyCurrentGradientStrokeToSelection(
 			message.settings.generator
 		);
 		postMessage({

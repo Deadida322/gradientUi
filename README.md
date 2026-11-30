@@ -77,7 +77,7 @@ the [Nuxt and SSR guide](https://gradient-ui-docs.netlify.app/docs/ssr-nuxt).
 
 ## Components and responsive SCSS
 
-The upcoming `1.2.0` release adds these public components:
+The `1.2.0` release added these public components:
 
 | Components                                                                                                                                                                     | Purpose                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -161,14 +161,27 @@ npm run lint:css
 npm run build
 ```
 
+## Voice messages and gradient tools
+
+Core 1.3 adds recording, playback and draft composition through
+[`GVoiceRecorder`](https://gradient-ui-docs.netlify.app/docs/components/voice-recorder),
+[`GVoiceMessage`](https://gradient-ui-docs.netlify.app/docs/components/voice-message)
+and [`GVoiceComposer`](https://gradient-ui-docs.netlify.app/docs/components/voice-composer).
+The application receives the recorded Blob, duration, MIME type and waveform
+metadata and controls how the message is sent.
+
+The [Gradient Engine guide](https://gradient-ui-docs.netlify.app/docs/gradient-engine)
+includes a standalone guide, material integration, a [playground](https://gradient-ui-docs.netlify.app/docs/gradient-engine/playground)
+and an [API reference](https://gradient-ui-docs.netlify.app/docs/gradient-engine/reference).
+
 ## Releases
 
 Releases are created through the `Release Package` GitHub Actions workflow. It
 releases the selected package (`core`, `gradient-engine` or `nuxt`) independently,
 runs the SSR release gate and creates its GitHub release. Dependency ranges
 describe compatibility and are updated explicitly when required; releasing core
-does not bump engine or Nuxt. See [DEPLOYMENT.md](DEPLOYMENT.md) for the release and
-trusted-publishing setup.
+does not bump engine or Nuxt. See the [release guide](release-guide.md) for
+the publication order, trusted publishing and recovery instructions.
 
 ## License
 

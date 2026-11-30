@@ -210,6 +210,63 @@ const morph = createGradientMorph('#704aff', {
 The engine only creates values. DOM-specific mounting for SVG filters, style
 tags or animation lifecycles belongs in an adapter.
 
+## External morph signals
+
+Material morph supports `mode: 'auto' | 'reactive' | 'controlled'` (default:
+`auto`). Vue material surfaces accept a separate `morphInput` prop. Keep live
+signals outside `morphOptions` so changing energy does not regenerate the
+gradient or restart its controller:
+
+```vue
+<g-button
+  variant="glass"
+  :morph-options="morphOptions"
+  :morph-input="{ energy, x, y }"
+  label="Reactive material"
+/>
+```
+
+Define a stable `morphOptions` object in setup, for example
+`{ mode: 'reactive', motion: { movement: 3, pulse: 0.2 } }`.
+The same API works with `GGradientMaterial`. `auto` retains CSS keyframes;
+the other modes disable them and use the runtime controller, respecting
+reduced motion and disposing animation frames on teardown. The recorder feeds
+microphone energy into this material API rather than drawing its own blobs.
+
+`createGradientMorphController` is exported from the package root and `/effects`.
+It consumes normalized input without accessing audio, sensors, the DOM or a clock:
+
+```ts
+import { createGradientMorphController } from '@gradient-ui/gradient-engine/effects';
+
+const controller = createGradientMorphController(blobs, {
+  mode: 'reactive', // idle movement plus external input
+  intensity: 1,    // external movement multiplier, 0-3
+  movement: 1,     // translation strength, 0-5
+  pulse: 1,        // size pulsation, 0-2; zero keeps sizes fixed
+  speed: 1,        // trajectory speed, 0-5
+  attack: 60,      // milliseconds
+  release: 220
+});
+
+controller.setInput({ energy: 0.8, x: -0.2, y: 0.4 });
+const transforms = controller.update(deltaMs);
+// Apply transforms[i] to the corresponding blob element.
+```
+
+`energy` is clamped to 0–1; `x/y` to −1–1. Partial updates retain the other
+channels. Supply elapsed milliseconds on each animation frame; elapsed time is
+capped at 100ms to avoid jumps after a suspended tab. `controlled` mode removes
+autonomous time-based motion. `reset()` clears the signal, smoothing and clock.
+Set `reducedMotion: true` to return static transforms.
+
+Disable CSS keyframe animation on externally controlled blob elements
+(`animation: none`) so it cannot override the returned transforms. Keep the
+existing CSS animation path for automatic morph. The application owns its frame
+loop and must cancel it on teardown. The engine does not request microphone or
+motion permissions. See **Reactive morph** in the documentation playground for
+manual energy and tilt inputs.
+
 ## SSR
 
 The core package is SSR-safe because it has no browser side effects. For SSR,

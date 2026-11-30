@@ -42,7 +42,7 @@
 	});
 	const { tagName, tagAttrs } = useLinkTagName(props, 'button');
 	const gradientProps = computed(() => {
-		const { to: _to, ...surfaceProps } = props;
+		const { to: _to, morphInput: _morphInput, ...surfaceProps } = props;
 		return surfaceProps;
 	});
 	const {
@@ -67,7 +67,7 @@
 
 <template>
 	<g-gradient
-		v-gradient-icon
+		v-gradient-icon="{ disabled: !props.gradientIcon }"
 		class="g-gradient"
 		v-bind="{
 			...gradientProps,
@@ -195,9 +195,25 @@
 			opacity: var(--g-token-opacity-disabled);
 		}
 
-		&_icon {
+		&.g-button_icon {
+			--g-button-icon-padding: var(--g-size-padding-y-m);
+			--g-button-icon-side: calc(
+				var(--g-size-line-height) + 2 * var(--g-button-icon-padding)
+			);
+
+			flex: 0 0 auto;
 			justify-content: center;
+
+			box-sizing: border-box;
+			width: var(--g-button-icon-side);
+			height: var(--g-button-icon-side);
 			padding: 0;
+
+			@each $size in s, m, l, xl {
+				&.g-button_#{$size} {
+					--g-button-icon-padding: var(--g-size-padding-y-#{$size});
+				}
+			}
 		}
 
 		&__label {

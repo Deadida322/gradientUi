@@ -12,6 +12,10 @@ export const makeModalProps = propsFactory({
 	}),
 	title: String,
 	text: String,
+	mobileSheet: {
+		type: Boolean,
+		default: true
+	},
 	width: {
 		type: [String, Number],
 		default: 560

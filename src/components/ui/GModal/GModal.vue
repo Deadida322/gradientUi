@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	import { computed } from 'vue';
+	import { useBottomSheet } from '@/use/bottomSheet';
 	import GButton from '@/components/ui/GButton/GButton.vue';
 	import GText from '@/components/ui/GText/GText.vue';
 	import { BaseOverlay } from '../BaseOverlay';
@@ -24,18 +25,38 @@
 		'update:modelValue': [value: boolean];
 	}>();
 
-	function toUnit(
+	const {
+		sheetHeight,
+		dragging,
+		sheetStyle,
+		resetSheet,
+		startDrag,
+		moveDrag,
+		endDrag,
+		cancelDrag,
+		toggleSheet
+	} = useBottomSheet({
+		open: () => props.modelValue,
+		dismissible: () => !props.persistent && !props.disabled
+	});
+	const updateOpen = (value: boolean) => {
+		if (!value) resetSheet();
+		emit('update:modelValue', value);
+	};
+
+	const toUnit = (
 		value: string | number | null | undefined,
 		fallback?: string
-	) {
+	) => {
 		if (value === null || value === undefined || value === '') {
 			return fallback;
 		}
 
 		return typeof value === 'number' ? `${value}px` : value;
-	}
+	};
 
 	const modalStyle = computed(() => ({
+		...sheetStyle.value,
 		width: props.fullscreen
 			? 'calc(100vw - (var(--g-modal-fullscreen-inset) * 2))'
 			: toUnit(props.width),
@@ -54,17 +75,37 @@
 <template>
 	<base-overlay
 		v-bind="props"
-		@update:model-value="emit('update:modelValue', $event)">
+		:class="{
+			'g-modal-overlay_sheet': props.mobileSheet && !props.fullscreen
+		}"
+		@update:model-value="updateOpen">
 		<template #default="{ close, dismiss }">
 			<section
 				class="g-modal"
 				:class="{
 					'g-modal_fullscreen': props.fullscreen,
+					'g-modal_sheet': props.mobileSheet && !props.fullscreen,
+					'g-modal_dragging': dragging,
 					'g-modal_scrollable': props.scrollable
 				}"
 				:style="modalStyle"
 				role="dialog"
 				aria-modal="true">
+				<button
+					v-if="props.mobileSheet && !props.fullscreen"
+					type="button"
+					class="g-modal__grabber"
+					:class="{ 'g-modal__grabber_dragging': dragging }"
+					aria-label="Toggle sheet height; swipe down to close"
+					:aria-pressed="!!sheetHeight"
+					@pointerdown="startDrag"
+					@pointermove="moveDrag"
+					@pointerup="endDrag($event, dismiss)"
+					@pointercancel="cancelDrag"
+					@lostpointercapture="cancelDrag"
+					@click="toggleSheet">
+					<span />
+				</button>
 				<header
 					v-if="
 						slots.header ||
@@ -99,7 +140,7 @@
 						v-if="!props.hideClose"
 						size="s"
 						variant="text"
-						color="blue-grey-500"
+						color="on-surface"
 						icon-button="close"
 						class="g-modal__close"
 						aria-label="Close modal"
@@ -135,6 +176,7 @@
 <style scoped lang="scss">
 	@use '@/styles/mixins/overlay-surface' as overlaySurface;
 	@use '@/styles/mixins/scrollbar' as scrollbar;
+	@use '@/styles/mixins/bottom-sheet' as bottomSheet;
 
 	.g-modal {
 		--g-modal-fullscreen-inset: var(--g-token-space-4);
@@ -150,6 +192,12 @@
 		color: var(--g-token-color-on-surface);
 
 		@include overlaySurface.overlay-surface;
+
+		&__grabber {
+			display: none;
+		}
+
+		@include bottomSheet.surface;
 
 		&_fullscreen {
 			border-radius: calc(var(--g-token-overlay-radius) + 12px);
@@ -213,5 +261,13 @@
 			gap: var(--g-token-space-3);
 			justify-content: flex-end;
 		}
+	}
+</style>
+
+<style lang="scss">
+	@use '@/styles/mixins/bottom-sheet' as bottomSheet;
+
+	.base-overlay.g-modal-overlay_sheet {
+		@include bottomSheet.overlay;
 	}
 </style>

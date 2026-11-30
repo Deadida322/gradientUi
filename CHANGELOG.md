@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.3.0 - 2026-11-30
+
+### Added
+
+- Added `GVoiceRecorder`, `GVoiceMessage` and `GVoiceComposer` for local
+  recording, seekable playback and drafting a voice message before sending.
+  Recording returns an audio Blob, its duration, MIME type and normalized
+  waveform data.
+- Added recorder layout options, standard button sizes and responsive waveform
+  density, thickness and track height. Playback can use supplied waveform
+  metadata or generate it from the audio.
+- Added a mobile bottom-sheet presentation for `GModal`, with touch dismissal
+  and an accessible height toggle. Use `:mobile-sheet="false"` to retain the
+  centered dialog on mobile.
+- Added reactive and controlled material morph modes. Applications can feed
+  normalized input into `GButton` and `GGradientMaterial` through `morphInput`.
+
+### Changed
+
+- Split the Gradient Engine documentation into an overview, standalone guide,
+  material integration, playground and API reference. Added desktop and mobile
+  navigation and grouped playground examples into format, SVG, effects, motion,
+  Reactive Morph and Voice tabs.
+- Added interactive Voice examples for layout, waveform appearance and playback.
+- Updated the Figma plugin to retain linked paint styles when updating supported
+  gradients.
+
+### Fixed
+
+- Kept the waveform aligned when the composer switches from recording to
+  playback preview by using the same button footprint in both states.
+
+### Package notes
+
+- Publish `@gradient-ui/gradient-engine@1.2.0` before
+  `@gradient-ui/core@1.3.0`. Core uses the new morph controller exported by the engine.
+- The existing `@gradient-ui/nuxt@1.1.0` derives auto-imports from the installed
+  core package and accepts core `1.3.0`.
+
 ## 1.2.0 2026-10-25
 
 ### Added

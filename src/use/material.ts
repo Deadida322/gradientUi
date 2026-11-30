@@ -1,3 +1,5 @@
+import { useMorphMotion } from './morphMotion';
+import type { GradientMorphInput } from '@/theme';
 import type { GGradienStates } from '@/components/ui/GGradient/types';
 import type { PXtype, StringeredNumber } from '@/types/CommonTypes';
 import type {
@@ -67,6 +69,7 @@ export interface UseMaterialOptions {
 	dropShadow?: MaybeRefOrGetter<GradientShadowOptions | undefined>;
 	animation?: MaybeRefOrGetter<GradientAnimationOptions | undefined>;
 	morph?: MaybeRefOrGetter<boolean | GradientMorphOptions | undefined>;
+	morphInput?: MaybeRefOrGetter<Partial<GradientMorphInput> | undefined>;
 	options?: MaybeRefOrGetter<GradientMaterialOptions | undefined>;
 	borderRadius?: MaybeRefOrGetter<StringeredNumber | undefined>;
 	padding?: MaybeRefOrGetter<StringeredNumber | undefined>;
@@ -92,13 +95,14 @@ export const makeMaterialProps = propsFactory({
 	animationOptions: Object as PropType<GradientAnimationOptions>,
 	shadowOptions: Object as PropType<GradientShadowOptions>,
 	dropShadowOptions: Object as PropType<GradientShadowOptions>,
+	morphInput: Object as PropType<Partial<GradientMorphInput>>,
 	morphOptions: Object as PropType<GradientMorphOptions>
 });
 
 const toDuration = (duration: GradientMorphBlob['duration']) =>
 	typeof duration === 'number' ? `${duration}ms` : duration;
 
-const getMorphBlobStyle = (blob: GradientMorphBlob): CSSProperties =>
+const getBaseMorphBlobStyle = (blob: GradientMorphBlob): CSSProperties =>
 	({
 		'--g-gradient-morph-blob-color': blob.color,
 		'--g-gradient-morph-x': `${blob.dx}%`,
@@ -179,6 +183,16 @@ export const useMaterial = (options: UseMaterialOptions = {}) => {
 		material: gradientMaterial,
 		morph: hasMorph
 	});
+	const { getMotionStyle } = useMorphMotion({
+		blobs: morphBlobs,
+		morph: morphOptions,
+		input: () => toValue(options.morphInput)
+	});
+	const getMorphBlobStyle = (blob: GradientMorphBlob): CSSProperties => ({
+		...getBaseMorphBlobStyle(blob),
+		...getMotionStyle(blob)
+	});
+
 	const materialClasses = computed(() => [`${baseClass.value}_surface`]);
 	const materialStyles = computed<CSSProperties | undefined>(() => {
 		const styles: CSSProperties = {

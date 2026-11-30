@@ -37,6 +37,7 @@
 		"test:ssr:all": "npm run build:lib && npm run build:nuxt && npm run test:ssr:core:run && npm run test:ssr:nuxt:run && npm run test:ssg:run && npm run test:package:run",
 		"version:sync": "node scripts/workspace-versions.mjs sync",
 		"version:check": "node scripts/workspace-versions.mjs check",
+		"test:voice:browser": "npm run build:lib && node tests/browser/voice.mjs",
 		"test:release": "node --test tests/release/workspace-releases.test.mjs",
 		"release:publish": "node scripts/publish-workspaces.mjs",
 		"release:ssr:check": "npm run eslint && npm run type-check && npm run lint:css && npm run test:ssr:all",

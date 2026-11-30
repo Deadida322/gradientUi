@@ -1,0 +1,18 @@
+@mixin time {
+	flex: 0 0 auto;
+
+	min-width: var(--g-token-voice-time-width);
+
+	font-size: var(--g-token-voice-time-font-size);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+
+@mixin busy {
+	animation: g-voice-spin 1s linear infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}

@@ -4,6 +4,8 @@ import { solidPaintFromChannels } from './figmaColor';
 import { getThemeGradientEntries } from './themeGradients';
 import type { PluginTokenSet } from './tokenFactory';
 import { toPaintStyleName } from './tokenNames';
+import { syncLinkedPaintStyles } from './linkedPaintStyles';
+import type { GradientModel } from '@gradient-ui/gradient-engine/core';
 
 const getOrCreatePaintStyle = (
 	stylesByName: Map<string, PaintStyle>,
@@ -17,6 +19,19 @@ const getOrCreatePaintStyle = (
 	style.name = name;
 	stylesByName.set(name, style);
 
+	return style;
+};
+
+export const syncGradientPaintStyle = async (
+	name: string,
+	model: GradientModel
+) => {
+	const styles = await figma.getLocalPaintStylesAsync();
+	const style = getOrCreatePaintStyle(
+		new Map(styles.map((entry) => [entry.name, entry])),
+		name
+	);
+	style.paints = [gradientPaintFromModel(model)];
 	return style;
 };
 
@@ -58,7 +73,7 @@ export const syncPaintStyles = async (tokens: CreatedDesignTokens) => {
 		count += 1;
 	}
 
-	return count;
+	return count + syncLinkedPaintStyles(tokens, stylesByName);
 };
 
 export const syncPaintStyleSet = async (tokenSet: PluginTokenSet) => {
@@ -113,5 +128,5 @@ export const syncPaintStyleSet = async (tokenSet: PluginTokenSet) => {
 		count += 1;
 	}
 
-	return count;
+	return count + syncLinkedPaintStyles(tokenSet.current, stylesByName);
 };

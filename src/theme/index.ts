@@ -121,3 +121,5 @@ export type {
 	ThemeColorValue,
 	ThemeTokens
 } from './types';
+
+export type { GradientMorphInput } from '@gradient-ui/gradient-engine/effects';

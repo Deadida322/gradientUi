@@ -10,9 +10,13 @@ import type { GGradienStates } from '../GGradient/types';
 import type { GGradientSurfaceFill } from '@/use/gradientSurface';
 import type { PropType } from 'vue';
 import type { GlassProps } from '@/use/glass';
+import type { GradientMorphInput, GradientMorphOptions } from '@/theme';
 import { makeRouterLinkProps, type RouterTo } from '@/use/routerLink';
 
 export interface GButtonProps extends GlassProps {
+	morph?: boolean;
+	morphOptions?: GradientMorphOptions;
+	morphInput?: Partial<GradientMorphInput>;
 	variant?: GButtonVariants;
 	active?: boolean;
 	rounded?: boolean;
@@ -33,6 +37,7 @@ export interface GButtonProps extends GlassProps {
 	activeState?: GGradienStates;
 	activeVariant?: GButtonVariants;
 	isIconButton?: boolean;
+	gradientIcon?: boolean;
 	ripple?: RippleBindingValue;
 	surfaceFill?: GGradientSurfaceFill;
 }
@@ -52,6 +57,7 @@ export const makeButtonProps = propsFactory({
 	...makeTagNameProps(),
 	...makeRouterLinkProps(),
 	isIconButton: Boolean as PropType<boolean>,
+	gradientIcon: { type: Boolean, default: true },
 	iconButton: String as PropType<MdiIcon>,
 	ripple: {
 		type: [Boolean, String, Object] as PropType<RippleBindingValue>,

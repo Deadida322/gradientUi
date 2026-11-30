@@ -1,0 +1,127 @@
+@use './media' as media;
+@use './scrollbar' as scrollbar;
+
+@mixin surface {
+	@include media.down(sm) {
+		&_sheet {
+			position: relative;
+			transform: translateY(var(--g-bottom-sheet-offset, 0));
+
+			overflow: visible;
+
+			width: 100% !important;
+			max-width: 100% !important;
+			height: var(--g-bottom-sheet-height, auto);
+			max-height: 90dvh !important;
+			padding-bottom: calc(
+				var(--g-token-overlay-padding) +
+					env(safe-area-inset-bottom, 0px)
+			);
+			border-radius: calc(
+					var(--g-token-overlay-radius) + var(--g-token-space-5)
+				)
+				calc(var(--g-token-overlay-radius) + var(--g-token-space-5)) 0 0;
+
+			transition: transform var(--g-token-duration-enter)
+				var(--g-token-easing-emphasized);
+
+			// Keep the surface attached to the viewport during upward overshoot.
+			&::after {
+				pointer-events: none;
+				content: '';
+
+				position: absolute;
+				top: 100%;
+				right: -1px;
+				left: -1px;
+
+				height: 100dvh;
+
+				background: var(--g-token-overlay-surface);
+			}
+		}
+
+		&_dragging {
+			user-select: none;
+			transition: none;
+		}
+
+		&_sheet &__grabber {
+			touch-action: none;
+			cursor: ns-resize;
+
+			display: flex;
+			flex: 0 0 auto;
+			align-items: center;
+			justify-content: center;
+
+			width: 100%;
+			height: var(--g-token-space-7, 28px);
+			margin-top: calc(var(--g-token-overlay-padding) * -1);
+			padding: 0;
+			border: 0;
+
+			background: transparent;
+
+			&:focus-visible {
+				outline: 2px solid var(--g-token-color-primary);
+				outline-offset: -2px;
+			}
+
+			span {
+				width: var(--g-token-space-9, 36px);
+				height: var(--g-token-space-1);
+				border-radius: var(--g-token-overlay-radius);
+				background: color-mix(
+					in srgb,
+					var(--g-token-color-on-surface) 24%,
+					transparent
+				);
+			}
+		}
+
+		&_sheet &__body {
+			overflow: auto;
+			overscroll-behavior: contain;
+
+			@include scrollbar.tonal-scrollbar;
+		}
+
+		&_sheet &__header,
+		&_sheet &__footer {
+			flex-shrink: 0;
+		}
+
+		&_sheet &__actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			&_sheet {
+				transition: none;
+			}
+		}
+	}
+}
+
+@mixin overlay {
+	@include media.down(sm) {
+		& {
+			overscroll-behavior: none;
+			align-items: flex-end;
+			justify-content: center;
+
+			> .base-overlay__content {
+				width: 100%;
+				height: auto;
+				max-height: 90dvh;
+			}
+
+			&.g-overlay-transition-enter-from > .base-overlay__content,
+			&.g-overlay-transition-leave-to > .base-overlay__content {
+				transform: translateY(100%);
+			}
+		}
+	}
+}
