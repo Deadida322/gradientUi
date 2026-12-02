@@ -1,13 +1,7 @@
 <script setup lang="ts">
 	defineOptions({ name: 'NavbarUsageExample' });
 	import { ref } from 'vue';
-	import {
-		GButton,
-		GNavbar,
-		GNavbarItem,
-		GNavbarMenu,
-		GNavbarSubItem
-	} from '@/components';
+	import { GButton, GNavbar, GNavbarItem, GNavbarMenu } from '@/components';
 
 	const active = ref('home');
 </script>
@@ -21,18 +15,22 @@
 			<g-navbar-item
 				value="home"
 				label="Home" />
-			<g-navbar-menu label="Explore">
-				<template #dropdown>
-					<ul>
-						<g-navbar-sub-item
-							value="components"
-							label="Components" />
-						<g-navbar-sub-item
-							value="tokens"
-							label="Design tokens" />
-					</ul>
-				</template>
-			</g-navbar-menu>
+			<g-navbar-menu
+				label="Explore"
+				:options="[
+					{
+						value: 'components',
+						label: 'Components',
+						prependIcon: 'view-grid',
+						href: '#components'
+					},
+					{
+						value: 'tokens',
+						label: 'Design tokens',
+						prependIcon: 'palette'
+					},
+					{ value: 'soon', label: 'Coming soon', disabled: true }
+				]" />
 			<template #append
 				><g-button
 					label="Sign in"

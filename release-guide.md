@@ -73,23 +73,23 @@ dist-tag and notes path and set `resume-version` to the tagged version. The
 selected package manifest on the default branch must still match that tag.
 The publisher skips a package version already in the registry.
 
-## Planned release: core 1.3.0
+## Planned release: core 1.4.0
 
-The published baselines are core `1.2.0`, gradient-engine `1.1.0` and Nuxt
-`1.1.0`. Core 1.3.0 uses `createGradientMorphController` from the next engine
-release.
+The checked-in core manifest remains at the `1.3.0` baseline so the existing
+workflow applies the minor version bump once. Gradient Engine remains `1.2.0`,
+Nuxt remains `1.1.0` and the private Figma plugin remains `0.1.0`.
+Their compatible dependency ranges are unchanged. This core release uses
+existing engine APIs and needs no prerequisite package release.
 
-1. On the default branch, run **Release Package** with
-   `package: gradient-engine`, `version: minor`, `npm-tag: latest` and
-   `upgrade-notes-path: packages/gradient-engine/RELEASE_NOTES.md`.
-   Verify `gradient-engine-v1.2.0` and its npm version.
-2. In a follow-up PR, set the root `@gradient-ui/gradient-engine` dependency
-   to `^1.2.0`, run `npm run version:sync` and `npm run version:check`,
-   and merge after CI. The checked-out engine workspace is now `1.2.0`.
-3. Run **Release Package** with `package: core`, `version: minor`,
+1. Merge the release PR and wait for CI on the default branch.
+2. Run **Release Package** with `package: core`, `version: minor`,
    `npm-tag: latest` and `upgrade-notes-path: UPGRADE_NOTES.md`.
-   Verify `v1.3.0` and its npm version.
+   Leave `resume-version` empty for the first attempt.
+3. Verify `v1.4.0`, the GitHub Release and `@gradient-ui/core@1.4.0` on npm.
 
-Nuxt 1.1.0 reads component names from the installed core, so the voice
-components are available without a Nuxt release. The Figma plugin is private
-and follows its own packaging process.
+If the release tag was already pushed before a failure, resume with
+`resume-version: 1.4.0` as described above.
+
+Nuxt reads component names from the installed core, including `GSkeleton`,
+without needing a new module release. Historical release badges retain the
+version in which each feature was introduced; new 1.4 features use the 1.4 badge.

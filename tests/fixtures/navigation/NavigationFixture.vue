@@ -13,6 +13,7 @@
 		GTab
 	} from '@/components';
 	const value = ref('home');
+	const pillFixed = ref(false);
 	const modalOpen = ref(false);
 	const disabled = ref(false);
 	const labels = ref(true);
@@ -48,6 +49,36 @@
 				>Content</g-expansion
 			>
 		</section>
+		<button
+			id="pill-fixed"
+			@click="pillFixed = !pillFixed">
+			Toggle fixed pill
+		</button>
+		<g-bottom-navigation
+			class="bottom-pill-fixture"
+			pill
+			:position="pillFixed ? 'fixed' : 'static'"
+			variant="glass"
+			default-value="chats"
+			aria-label="Pill navigation">
+			<g-bottom-navigation-item
+				value="chats"
+				label="Chats"
+				icon="chat" />
+			<g-bottom-navigation-item
+				value="calls"
+				label="Calls"
+				icon="phone" />
+			<g-bottom-navigation-item
+				value="contacts"
+				label="Contacts"
+				icon="account-multiple" />
+			<g-bottom-navigation-item
+				value="settings"
+				label="Settings"
+				icon="cog" />
+		</g-bottom-navigation>
+
 		<div class="bottom-fixture">
 			<g-bottom-navigation
 				v-model="value"

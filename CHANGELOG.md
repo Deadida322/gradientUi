@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.4.0 - 2026-12-02
+
+### Added
+
+- Added `GSkeleton` with neutral pulse and gradient-engine morph variants,
+  text, rectangle and circle shapes, configurable dimensions and loaded-content
+  slots. Morph uses large blurred blobs and the complementary material palette.
+  Both variants respect reduced motion and can be rendered without animation.
+- Added `GNavbar.options` for declarative navigation trees with nested `children`,
+  typed `GNavbarOption` data and an `item` slot for custom labels and badges.
+- Added optional Vue Router `to` links to navbar items, menu triggers and
+  sub-items, with native anchor fallback for string destinations.
+- Added `GBottomNavigation.pill` for a detached rounded capsule with responsive
+  outer gaps, equal inner padding, safe-area offsets and support for static,
+  sticky and fixed placement. Pill uses a thin, short indicator centered under
+  the active destination; standard navigation retains its full-width indicator.
+
+### Changed
+
+- Migrated documentation navigation to navbar options. Active descendants
+  highlight their parent menu before the dropdown opens.
+- Added skeleton documentation and interactive examples for standard and morph
+  loading states.
+- Added a pill bottom-navigation example combining glass, gradient-engine morph
+  and the complementary `materialAction` palette.
+
+### Fixed
+
+- Fixed bottom-navigation frame styles being overridden by `GGradient`, so
+  configured width and fixed/sticky positioning are applied correctly.
+- Fixed contained `GQuickActions` layout and kept its underlay within the local
+  container.
+- Removed the inline SVG baseline gap in `GSquircle`.
+
+### Package notes
+
+- This release targets `@gradient-ui/core@1.4.0`. The engine dependency remains
+  `@gradient-ui/gradient-engine@^1.2.0`; no new engine release is required.
+- `@gradient-ui/nuxt@1.1.0` accepts core `1.4.0` and derives the new skeleton
+  auto-import from core's component catalogue.
+
 ## 1.3.0 - 2026-11-30
 
 ### Added

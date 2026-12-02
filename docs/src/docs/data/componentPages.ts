@@ -1,3 +1,4 @@
+import { skeletonPage } from './skeleton';
 import { voiceComposerPage } from './voiceComposer';
 import { fileComponentPages } from './fileComponents';
 import { voiceRecorderPage } from './voiceRecorder';
@@ -7,6 +8,7 @@ import type { DocsComponentPageMeta, DocsLiveExample } from '@docs/types';
 const componentPages: DocsComponentPageMeta[] = [
 	voiceComposerPage,
 	voiceMessagePage,
+	skeletonPage,
 	voiceRecorderPage,
 	{
 		id: 'spacer',
@@ -499,6 +501,7 @@ const exampleLoaders: Record<string, () => Promise<ExamplesModule>> = {
 	fab: () => import('@docs/examples/fab'),
 	form: () => import('@docs/examples/form'),
 	input: () => import('@docs/examples/input'),
+	skeleton: () => import('@docs/examples/skeleton'),
 	loading: () => import('@docs/examples/loading'),
 	dropdown: () => import('@docs/examples/dropdown'),
 	menu: () => import('@docs/examples/menu'),

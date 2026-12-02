@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T extends NavbarValue = NavbarValue">
 	import { computed, onBeforeUnmount, onMounted } from 'vue';
+	import { useLinkTagName } from '@/use/routerLink';
 	import GIcon from '@/components/ui/GIcon/GIcon.vue';
 	import { useSurfaceColor } from '@/use/surfaceColor';
 	import { useNavbarInject } from './context';
@@ -37,23 +38,9 @@
 		select: (value, event) => menu?.select(value, event),
 		closeDropdown: () => menu?.select(undefined)
 	}));
-	const isLink = computed(() => Boolean(props.href) && !props.disabled);
-	const actionTag = computed(() => (isLink.value ? 'a' : 'button'));
-	const actionAttrs = computed(() =>
-		isLink.value
-			? {
-					href: props.href,
-					target: props.target,
-					rel:
-						props.rel ??
-						(props.target === '_blank'
-							? 'noopener noreferrer'
-							: undefined)
-				}
-			: {
-					type: 'button',
-					disabled: props.disabled
-				}
+	const { tagName: actionTag, tagAttrs: actionAttrs } = useLinkTagName(
+		props,
+		'button'
 	);
 
 	function onClick(event: MouseEvent) {
@@ -154,6 +141,12 @@
 					var(--g-token-easing-standard),
 				color var(--g-token-duration-hover)
 					var(--g-token-easing-standard);
+
+			&:focus-visible {
+				outline: var(--g-token-state-focus-ring-width) solid
+					var(--g-color);
+				outline-offset: 2px;
+			}
 
 			&:hover {
 				color: var(--g-color);

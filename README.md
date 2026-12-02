@@ -75,6 +75,21 @@ Nuxt application/request and offers component auto-imports. For request-aware
 responsive rendering, color mode, CSP and services outside component setup, see
 the [Nuxt and SSR guide](https://gradient-ui-docs.netlify.app/docs/ssr-nuxt).
 
+## New in 1.4.0
+
+- [`GSkeleton`](https://gradient-ui-docs.netlify.app/docs/components/skeleton):
+  neutral placeholders or large blurred gradient-engine blobs, shape and size
+  controls, loaded-content slots and reduced-motion support.
+- [`GNavbar`](https://gradient-ui-docs.netlify.app/docs/components/navbar):
+  declarative `options` with nested `children`, optional Vue Router `to` links
+  and an `item` slot for custom labels and badges.
+
+- [`GBottomNavigation`](https://gradient-ui-docs.netlify.app/docs/components/bottom-navigation):
+  a detached `pill` capsule with equal padding, safe-area offsets and a short
+  centered indicator. Combines with glass and gradient-engine morph.
+
+See the [1.4.0 upgrade notes](UPGRADE_NOTES.md) and [changelog](CHANGELOG.md).
+
 ## Components and responsive SCSS
 
 The `1.2.0` release added these public components:

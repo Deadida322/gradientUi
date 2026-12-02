@@ -57,6 +57,15 @@
 		morphBlobs,
 		getMorphBlobStyle
 	} = useNavigationSurface(props, 'g-bottom-navigation');
+	const indicatorStyles = computed(() => {
+		if (!props.pill) return indicatorMaterialStyles.value;
+		const width = `min(var(--g-bottom-navigation-indicator-width, calc(var(--g-token-space-4) * 4)), ${indicator.value.width * 0.6}px)`;
+		return [
+			indicatorMaterialStyles.value,
+			{ width, marginLeft: `calc(${width} / -2)` }
+		];
+	});
+
 	provideBottomNavigation({
 		navigation,
 		activeColor,
@@ -71,14 +80,21 @@
 <template>
 	<g-gradient
 		v-bind="materialFrameProps"
+		:rounded="props.pill || materialFrameProps.rounded"
 		class="g-bottom-navigation__frame"
-		:class="`g-bottom-navigation__frame_${props.position}`">
+		:class="[
+			`g-bottom-navigation__frame_${props.position}`,
+			{ 'g-bottom-navigation__frame_pill': props.pill }
+		]">
 		<nav
 			class="g-bottom-navigation"
 			:class="[
 				`g-bottom-navigation_${props.variant}`,
 				`g-bottom-navigation_texture-${props.texture}`,
-				{ 'g-bottom-navigation_disabled': props.disabled }
+				{
+					'g-bottom-navigation_disabled': props.disabled,
+					'g-bottom-navigation_pill': props.pill
+				}
 			]"
 			:style="surfaceStyles"
 			:aria-label="props.ariaLabel"
@@ -110,7 +126,13 @@
 				<g-navigation-indicator
 					tag="li"
 					v-bind="indicator"
-					:style="indicatorMaterialStyles"
+					class="g-bottom-navigation__indicator"
+					:left="
+						props.pill
+							? indicator.left + indicator.width / 2
+							: indicator.left
+					"
+					:style="indicatorStyles"
 					:gradient="indicatorGradient" />
 				<slot
 					:model-value="modelValue"
@@ -123,7 +145,7 @@
 	@use '@/styles/mixins/action-surface' as actionSurface;
 	@use '@/styles/mixins/variants' as variants;
 
-	.g-bottom-navigation__frame {
+	.g-gradient.g-bottom-navigation__frame {
 		width: 100%;
 
 		&_sticky,
@@ -139,6 +161,43 @@
 		&_fixed {
 			position: fixed;
 			inset-inline: 0;
+		}
+
+		&_pill {
+			--g-bottom-navigation-pill-inset-left: max(
+				var(--g-bottom-navigation-pill-gap, var(--g-token-space-3)),
+				env(safe-area-inset-left, 0px)
+			);
+			--g-bottom-navigation-pill-inset-right: max(
+				var(--g-bottom-navigation-pill-gap, var(--g-token-space-3)),
+				env(safe-area-inset-right, 0px)
+			);
+			--g-bottom-navigation-pill-inset-bottom: calc(
+				var(--g-bottom-navigation-pill-gap, var(--g-token-space-3)) +
+					env(safe-area-inset-bottom, 0px)
+			);
+
+			width: calc(
+				100% - var(--g-bottom-navigation-pill-inset-left) - var(
+						--g-bottom-navigation-pill-inset-right
+					)
+			);
+			max-width: var(--g-bottom-navigation-pill-max-width, 32rem);
+			margin-block-end: var(--g-bottom-navigation-pill-inset-bottom);
+			margin-inline: auto;
+
+			box-shadow: var(--g-token-elevation-2);
+
+			&.g-bottom-navigation__frame_fixed,
+			&.g-bottom-navigation__frame_sticky {
+				bottom: var(--g-bottom-navigation-pill-inset-bottom);
+				margin-block-end: 0;
+			}
+
+			&.g-bottom-navigation__frame_fixed {
+				right: var(--g-bottom-navigation-pill-inset-right);
+				left: var(--g-bottom-navigation-pill-inset-left);
+			}
 		}
 	}
 
@@ -188,12 +247,27 @@
 		border-radius: inherit;
 		color: var(--g-surface-content-color);
 
+		&_pill {
+			--g-bottom-navigation-padding-block: var(--g-token-space-1);
+			--g-bottom-navigation-padding-left: var(--g-token-space-1);
+			--g-bottom-navigation-padding-right: var(--g-token-space-1);
+			--g-bottom-navigation-item-radius-x: var(--g-token-radius-pill);
+			--g-bottom-navigation-item-radius-y: var(--g-token-radius-pill);
+
+			padding-block-end: 0;
+		}
+
 		&_gradient,
 		&_default {
 			--g-bottom-navigation-item-color: var(--g-surface-content-color);
 			--g-bottom-navigation-item-active-color: var(
 				--g-surface-content-color
 			);
+		}
+
+		&_pill .g-bottom-navigation__indicator {
+			bottom: var(--g-token-space-1);
+			height: var(--g-bottom-navigation-indicator-height, 2px);
 		}
 
 		&__items {

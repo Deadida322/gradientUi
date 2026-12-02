@@ -7,6 +7,7 @@
 		toRef,
 		type CSSProperties
 	} from 'vue';
+	import GNavbarOptions from './GNavbarOptions.vue';
 	import GNavigationIndicator from '@/components/shared/GNavigationIndicator.vue';
 	import { useNavigationIndicator } from '@/use/navigation/indicator';
 	import { useSurfaceColor } from '@/use/surfaceColor';
@@ -178,7 +179,17 @@
 					class="g-navbar__indicator"
 					v-bind="indicator"
 					gradient="var(--g-navbar-indicator-gradient)" />
-				<slot v-bind="slotProps" />
+				<slot v-bind="slotProps">
+					<g-navbar-options :options="props.options">
+						<template
+							v-if="slots.item"
+							#item="itemProps">
+							<slot
+								name="item"
+								v-bind="itemProps" />
+						</template>
+					</g-navbar-options>
+				</slot>
 			</ul>
 
 			<div

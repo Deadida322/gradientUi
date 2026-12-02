@@ -1,3 +1,4 @@
+import { makeRouterLinkProps } from '@/use/routerLink';
 import type { MdiIcon } from '@/types/CommonTypes';
 import {
 	makeNavigationProps,
@@ -5,9 +6,15 @@ import {
 } from '@/use/navigation/props';
 import type { GNavigationValue } from '@/use/navigation/types';
 import { propsFactory } from '@/utils/propsFactory';
-import type { ExtractPropTypes, PropType } from 'vue';
+import type { ExtractPropTypes, ExtractPublicPropTypes, PropType } from 'vue';
 
 export type NavbarValue = GNavigationValue;
+
+export interface GNavbarOption extends GNavbarSubItemOptions {
+	children?: readonly GNavbarOption[];
+	closeOnSelect?: boolean;
+	description?: string;
+}
 
 export type NavbarDensity = 'comfortable' | 'compact' | 'prominent';
 
@@ -18,6 +25,7 @@ export interface GNavbarSlotProps<T = NavbarValue> {
 
 export interface GNavbarSlots<T = NavbarValue> {
 	default?: (props: GNavbarSlotProps<T>) => unknown;
+	item?: (props: { option: GNavbarOption }) => unknown;
 	prepend?: (props: GNavbarSlotProps<T>) => unknown;
 	append?: (props: GNavbarSlotProps<T>) => unknown;
 }
@@ -49,6 +57,10 @@ export type GNavbarEmits<T = NavbarValue> = {
 
 export const makeNavbarProps = propsFactory({
 	...makeNavigationProps(),
+	options: {
+		type: Array as PropType<readonly GNavbarOption[]>,
+		default: () => []
+	},
 	hideOnScroll: Boolean,
 	density: {
 		type: String as PropType<NavbarDensity>,
@@ -60,6 +72,7 @@ export const makeNavbarProps = propsFactory({
 
 export const makeNavbarItemProps = propsFactory({
 	...makeNavigationItemProps(),
+	...makeRouterLinkProps(),
 	href: String,
 	target: String,
 	rel: String,
@@ -78,6 +91,10 @@ export const makeNavbarItemProps = propsFactory({
 
 export const makeNavbarMenuProps = propsFactory({
 	...makeNavbarItemProps(),
+	options: {
+		type: Array as PropType<readonly GNavbarSubItemOptions[]>,
+		default: () => []
+	},
 	closeOnSelect: {
 		type: Boolean,
 		default: true
@@ -86,6 +103,7 @@ export const makeNavbarMenuProps = propsFactory({
 
 export const makeNavbarSubItemProps = propsFactory({
 	...makeNavigationItemProps(),
+	...makeRouterLinkProps(),
 	href: String,
 	target: String,
 	rel: String,
@@ -103,3 +121,16 @@ export type GNavbarMenuProps = ExtractPropTypes<
 export type GNavbarSubItemProps = ExtractPropTypes<
 	ReturnType<typeof makeNavbarSubItemProps>
 >;
+
+export type GNavbarSubItemOptions = ExtractPublicPropTypes<
+	ReturnType<typeof makeNavbarSubItemProps>
+>;
+
+export const makeNavbarOptionsProps = propsFactory({
+	options: {
+		type: Array as PropType<readonly GNavbarOption[]>,
+		default: () => []
+	},
+	nested: Boolean,
+	disabled: Boolean
+});

@@ -1,3 +1,4 @@
+import { skeletonApi, skeletonCatalog } from './skeleton';
 import { voiceComposerApi, voiceComposerCatalog } from './voiceComposer';
 import { fileComponentApi, fileComponentCatalog } from './fileComponents';
 import { voiceRecorderApi, voiceRecorderCatalog } from './voiceRecorder';
@@ -8,7 +9,7 @@ import type {
 	DocsReleaseBadgeMeta,
 	DocsSlotRow
 } from '@docs/types';
-import { docsNextReleaseBadge } from './releaseBadges';
+import { docs140ReleaseBadge, docsNextReleaseBadge } from './releaseBadges';
 
 export interface DocsComponentApi {
 	id: string;
@@ -73,6 +74,7 @@ export interface DocsComponentCatalogItem {
 export const componentCatalog: DocsComponentCatalogItem[] = [
 	voiceComposerCatalog,
 	voiceMessageCatalog,
+	skeletonCatalog,
 	voiceRecorderCatalog,
 	{
 		id: 'spacer',
@@ -199,6 +201,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'navbar',
+		badge: docs140ReleaseBadge,
 		title: 'GNavbar',
 		group: 'navigation',
 		description: 'Top navigation shell with groups and dropdown items.',
@@ -1441,6 +1444,7 @@ const materialFrameApiProps: DocsPropRow[] = [
 export const componentApi: DocsComponentApi[] = [
 	voiceComposerApi,
 	voiceMessageApi,
+	skeletonApi,
 	voiceRecorderApi,
 	{
 		id: 'spacer',
@@ -1504,6 +1508,13 @@ export const componentApi: DocsComponentApi[] = [
 				name: 'backdropBlur',
 				type: 'shared glass options',
 				description: 'Glass surface customization.'
+			},
+			{
+				name: 'pill',
+				type: 'boolean',
+				defaultValue: 'false',
+				description:
+					'Rounded floating capsule with a moving short selection line, outer gaps and a maximum width. Combines with position; safe-area space moves outside the capsule. Customize --g-bottom-navigation-pill-gap and --g-bottom-navigation-pill-max-width on a parent.'
 			},
 			{
 				name: 'position',
@@ -1582,6 +1593,14 @@ export const componentApi: DocsComponentApi[] = [
 			'Sticky navigation with selection, dropdown groups, branding and independent item sizing.',
 		props: [
 			{
+				name: 'options',
+				type: 'readonly GNavbarOption[]',
+				defaultValue: '[]',
+				description:
+					'Navigation tree. children renders nested groups; to supports Vue Router links. value defaults to a string to or href. The default slot overrides options.'
+			},
+
+			{
 				name: 'modelValue',
 				type: 'NavbarValue',
 				description: 'Selected item value for v-model.'
@@ -1631,11 +1650,19 @@ export const componentApi: DocsComponentApi[] = [
 		],
 		slots: [
 			{
+				name: 'item',
+				type: 'slot',
+				scope: '{ option }',
+				description:
+					'Custom label for every node rendered from options, including nested groups.'
+			},
+
+			{
 				name: 'default',
 				type: 'slot',
 				scope: '{ modelValue, select }',
 				description:
-					'GNavbarItem and GNavbarMenu children. Items accept value, label, disabled, href and icon props. Menus expose a dropdown slot for GNavbarSubItem children.'
+					'GNavbarItem and GNavbarMenu children. GNavbarMenu accepts options using GNavbarSubItem props: label, value, disabled, prependIcon, appendIcon, href, target and rel. The dropdown slot overrides options for custom content. Selection uses GNavbar v-model and select; closeOnSelect defaults to true.'
 			},
 			{
 				name: 'prepend',
