@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import console from 'node:console';
+import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { mkdir } from 'node:fs/promises';
 import { createServer } from 'vite';
@@ -22,7 +23,10 @@ const server = await createServer({
 	server: { host: '127.0.0.1', port: 0, fs: { allow: [root] } }
 });
 await server.listen();
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+	headless: true,
+	channel: process.env.PLAYWRIGHT_CHANNEL || undefined
+});
 try {
 	const page = await browser.newPage({
 		viewport: { width: 900, height: 1100 }
@@ -47,6 +51,15 @@ try {
 					return false;
 				const a = indicator.getBoundingClientRect();
 				const b = item.getBoundingClientRect();
+				if (item.closest('.g-bottom-navigation_pill')) {
+					return (
+						Math.abs(a.left + a.width / 2 - b.left - b.width / 2) <
+							2 &&
+						a.width > a.height &&
+						a.width <= b.width * 0.6 + 1
+					);
+				}
+
 				return vertical
 					? Math.abs(a.top - b.top) < 2 &&
 							Math.abs(a.height - b.height) < 2
@@ -191,6 +204,80 @@ try {
 		.getByRole('link', { name: 'Linked' })
 		.click();
 	await aligned('.links-fixture', '.links-fixture [aria-current="page"]');
+	const pill = page.locator('.bottom-pill-fixture');
+	const frame = pill.locator('..').locator('..');
+	const staticBox = await frame.boundingBox();
+	assert.ok(staticBox.width <= 512);
+	assert.ok(
+		await frame.evaluate(
+			(el) =>
+				Number.parseFloat(getComputedStyle(el).borderRadius) >=
+				el.getBoundingClientRect().height / 2
+		)
+	);
+	await page.getByRole('button', { name: 'Toggle fixed pill' }).click();
+	for (const width of [390, 320, 900]) {
+		await page.setViewportSize({ width, height: 844 });
+		const box = await frame.boundingBox();
+		assert.ok(box.x > 0 && box.x + box.width < width);
+		const bottomOffset = await frame.evaluate((el) =>
+			Number.parseFloat(getComputedStyle(el).bottom)
+		);
+		assert.ok(bottomOffset > 0);
+		assert.ok(
+			Math.abs(844 - box.y - box.height - bottomOffset) < 1,
+			JSON.stringify({
+				width,
+				box,
+				bottomOffset,
+				styles: await frame.evaluate((el) => ({
+					position: getComputedStyle(el).position,
+					margin: getComputedStyle(el).margin,
+					transform: getComputedStyle(el).transform,
+					viewport: window.innerHeight
+				}))
+			})
+		);
+		assert.ok(
+			await pill.evaluate((el) => el.scrollWidth <= el.clientWidth)
+		);
+	}
+	await page.setViewportSize({ width: 390, height: 844 });
+	await pill.getByRole('button', { name: 'Calls', exact: true }).click();
+	await aligned(
+		'.bottom-pill-fixture',
+		'.bottom-pill-fixture [aria-current="page"]'
+	);
+	const selectedBox = await pill
+		.locator('[aria-current="page"]')
+		.boundingBox();
+	const indicatorBox = await pill
+		.locator('.g-navigation-indicator')
+		.boundingBox();
+	assert.ok(
+		Math.abs(
+			selectedBox.x +
+				selectedBox.width / 2 -
+				indicatorBox.x -
+				indicatorBox.width / 2
+		) < 1
+	);
+	assert.ok(indicatorBox.width > indicatorBox.height);
+	assert.ok(indicatorBox.width <= selectedBox.width * 0.6 + 1);
+	const padding = await pill
+		.locator('.g-bottom-navigation__items')
+		.evaluate((el) => {
+			const style = getComputedStyle(el);
+			return [
+				style.paddingTop,
+				style.paddingRight,
+				style.paddingBottom,
+				style.paddingLeft
+			];
+		});
+	assert.equal(new Set(padding).size, 1);
+	await page.screenshot({ path: '.bottom-navigation.local/pill-mobile.png' });
+
 	assert.deepEqual(errors, []);
 	console.log(
 		'BottomNavigation, navbar and horizontal/vertical tabs browser checks passed'

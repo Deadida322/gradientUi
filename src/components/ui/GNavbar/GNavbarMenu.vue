@@ -8,9 +8,11 @@
 		watch,
 		type ComponentPublicInstance
 	} from 'vue';
+	import { useLinkTagName } from '@/use/routerLink';
 	import { isClientHTMLElement } from '@/ssr/utils';
 	import GDropdown from '@/components/ui/GDropdown/GDropdown.vue';
 	import GIcon from '@/components/ui/GIcon/GIcon.vue';
+	import GNavbarSubItem from './GNavbarSubItem.vue';
 	import { useSurfaceColor } from '@/use/surfaceColor';
 	import { provideNavbarMenu } from './menuContext';
 	import { useNavbarInject } from './context';
@@ -27,14 +29,23 @@
 		click: [event: MouseEvent];
 	}>();
 
+	const { tagName: actionTag, tagAttrs: actionAttrs } = useLinkTagName(
+		props,
+		'button'
+	);
 	const navbar = useNavbarInject<T>();
 	const actionRef = ref<HTMLElement | null>(null);
+	const dropdownRef = ref<HTMLElement | null>(null);
 	const dropdownOpen = ref(false);
 	const ownedValues = new Set<T | undefined>();
 	const selected = computed(() =>
 		navbar
 			? navbar.isSelected(props.value as T | undefined) ||
-				navbar.isElementSelected(actionRef.value)
+				(slots.dropdown
+					? navbar.isElementSelected(actionRef.value)
+					: props.options.some((option) =>
+							navbar.isSelected(option.value as T | undefined)
+						))
 			: false
 	);
 	const resolvedColor = computed(
@@ -59,6 +70,20 @@
 	const actionIcon = computed(() =>
 		dropdownOpen.value ? props.openedIcon : props.closedIcon
 	);
+	const getActivatorAttrs = (attrs: Record<string, unknown>) => ({
+		...attrs,
+		onBlur: (event: FocusEvent) => {
+			if (
+				isClientHTMLElement(event.relatedTarget) &&
+				dropdownRef.value?.contains(event.relatedTarget)
+			)
+				return;
+			const onBlur = attrs.onBlur as
+				| ((event: FocusEvent) => void)
+				| undefined;
+			onBlur?.(event);
+		}
+	});
 
 	function registerOwnValue(value: T | undefined) {
 		if (!navbar || !actionRef.value || value === undefined) return;
@@ -76,6 +101,11 @@
 
 	function register() {
 		registerOwnValue(props.value as T | undefined);
+		if (!slots.dropdown) {
+			props.options.forEach((option) =>
+				registerOwnValue(option.value as T | undefined)
+			);
+		}
 	}
 
 	function unregister() {
@@ -123,12 +153,20 @@
 		setActivatorRef: (el: Element | ComponentPublicInstance | null) => void
 	) {
 		setActivatorRef(el);
-		actionRef.value = isClientHTMLElement(el) ? el : null;
+		const element = el && '$el' in el ? el.$el : el;
+		actionRef.value = isClientHTMLElement(element) ? element : null;
 	}
 
 	provideNavbarMenu({
 		registerValue: registerOwnValue,
-		unregisterValue: unregisterOwnValue,
+		unregisterValue: (value) => {
+			if (
+				!slots.dropdown &&
+				props.options.some((option) => Object.is(option.value, value))
+			)
+				return;
+			unregisterOwnValue(value);
+		},
 		select,
 		isSelected
 	});
@@ -145,6 +183,14 @@
 	);
 
 	watch(resolvedColor, refresh);
+	watch(
+		() => props.options,
+		() => {
+			unregister();
+			register();
+		},
+		{ deep: true }
+	);
 </script>
 
 <template>
@@ -159,7 +205,7 @@
 		role="none">
 		<g-dropdown
 			v-model="dropdownOpen"
-			close-on-content-click
+			:close-on-content-click="props.closeOnSelect"
 			append-to="body"
 			open-on-hover
 			open-on-focus
@@ -167,17 +213,20 @@
 			:offset="0"
 			placement="bottom-start">
 			<template #activator="{ activatorAttrs, activatorRef }">
-				<button
+				<component
+					:is="actionTag"
 					:ref="(el) => setActionElement(el, activatorRef)"
 					v-ripple
 					class="g-navbar-menu__action"
-					type="button"
 					role="menuitem"
 					:aria-current="selected ? 'page' : undefined"
 					:aria-haspopup="true"
 					:aria-expanded="dropdownOpen"
 					:disabled="props.disabled"
-					v-bind="activatorAttrs"
+					v-bind="{
+						...actionAttrs,
+						...getActivatorAttrs(activatorAttrs)
+					}"
 					@click="onClick">
 					<span
 						v-if="slots.prepend || props.prependIcon"
@@ -200,13 +249,22 @@
 							<g-icon :icon="props.appendIcon ?? actionIcon" />
 						</slot>
 					</span>
-				</button>
+				</component>
 			</template>
 
-			<div class="g-navbar-menu__dropdown">
+			<div
+				ref="dropdownRef"
+				class="g-navbar-menu__dropdown">
 				<slot
 					name="dropdown"
-					v-bind="slotProps" />
+					v-bind="slotProps">
+					<ul>
+						<g-navbar-sub-item
+							v-for="(option, index) in props.options"
+							:key="index"
+							v-bind="option" />
+					</ul>
+				</slot>
 			</div>
 		</g-dropdown>
 	</li>

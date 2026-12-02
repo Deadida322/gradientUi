@@ -1,3 +1,5 @@
+import Pill from './pill.vue';
+import pillCode from './pill.vue?raw';
 import Usage from './usage.vue';
 import usageCode from './usage.vue?raw';
 import Variants from './variants.vue';
@@ -13,6 +15,12 @@ export const bottomNavigationUsageExample: DocsLiveExample = {
 	code: toPublicExampleCode(usageCode)
 };
 export const bottomNavigationExamples: DocsLiveExample[] = [
+	{
+		id: 'pill',
+		label: 'Pill + morph',
+		component: Pill,
+		code: toPublicExampleCode(pillCode)
+	},
 	{
 		id: 'variants',
 		label: 'Materials',

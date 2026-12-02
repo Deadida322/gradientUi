@@ -210,3 +210,13 @@ export type {
 	VoiceErrorMessages,
 	VoicePlaybackState
 } from '@/types/voice';
+
+export type { GNavbarOption } from '@/components/ui/GNavbar';
+
+export { GSkeleton } from '@/components/ui/GSkeleton';
+export type {
+	GSkeletonProps,
+	GSkeletonVariant,
+	GSkeletonShape,
+	GSkeletonSlots
+} from '@/components/ui/GSkeleton';

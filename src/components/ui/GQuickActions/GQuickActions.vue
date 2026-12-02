@@ -216,6 +216,7 @@
 
 		&__container {
 			z-index: var(--g-quick-actions-z-index, 1200);
+			display: flex;
 
 			&_contained {
 				z-index: 2;
@@ -320,6 +321,10 @@
 
 			transition: opacity var(--g-token-duration-fast)
 				var(--g-token-easing-standard);
+
+			.g-quick-actions__container_contained & {
+				inset: 0;
+			}
 
 			&.g-quick-actions__underlay_visible {
 				pointer-events: auto;

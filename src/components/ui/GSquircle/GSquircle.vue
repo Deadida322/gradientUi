@@ -192,6 +192,7 @@
 <style scoped lang="scss">
 	.squircle__svg {
 		overflow: visible;
+		display: block;
 	}
 
 	.squircle {

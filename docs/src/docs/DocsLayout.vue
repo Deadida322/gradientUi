@@ -7,20 +7,20 @@
 		ref,
 		watch
 	} from 'vue';
-	import { useRoute, useRouter } from 'vue-router';
+	import { useRoute } from 'vue-router';
 	import {
 		GAside,
 		GAsideItem,
 		GButton,
 		GDrawer,
 		GNavbar,
-		GNavbarItem,
-		GNavbarMenu,
 		GNavGroup,
 		GNavItem,
 		GNavList,
 		GSwitch
 	} from '@/components';
+	import type { DocsReleaseBadgeMeta } from '@docs/types';
+	import type { GNavbarOption } from '@/components';
 	import DocsReleaseBadge from '@docs/components/DocsReleaseBadge.vue';
 	import { componentCatalog, componentGroups } from '@docs/data/componentApi';
 	import {
@@ -33,7 +33,6 @@
 	import type { MdiIcon } from '@/types/CommonTypes';
 
 	const route = useRoute();
-	const router = useRouter();
 	const drawerOpen = ref(false);
 	const activePageAsideHref = ref('');
 	const { isDark } = useDocsTheme();
@@ -63,24 +62,11 @@
 	const gradientEngineActive = computed(() =>
 		gradientEnginePages.some((page) => page.to === route.path)
 	);
-	const gradientEngineGroupValue = computed(() =>
-		gradientEngineActive.value ? route.path : gradientEnginePath
-	);
 	const resourceNavbarItems = computed(() =>
 		docsNavigation
 			.filter((group) => group.title !== 'Guide')
 			.flatMap((group) => group.items)
 			.filter((item) => item.to !== '/docs/components')
-	);
-	const resourcesGroupValue = computed(() =>
-		resourceNavbarItems.value.some((item) => item.to === route.path)
-			? route.path
-			: 'docs-resources'
-	);
-	const componentsGroupValue = computed(() =>
-		route.path.startsWith('/docs/components')
-			? route.path
-			: '/docs/components'
 	);
 	const groupedComponentMenu = computed(() =>
 		componentGroups
@@ -97,6 +83,27 @@
 					}))
 			}))
 			.filter((group) => group.items.length)
+	);
+	const navigationOptions = computed(
+		() =>
+			[
+				...navbarItems.value,
+				{ label: 'Gradient engine', children: gradientEnginePages },
+				{ label: 'Resources', children: resourceNavbarItems.value },
+				{
+					label: 'Components',
+					children: [
+						{ label: 'Overview', to: '/docs/components' },
+						...groupedComponentMenu.value.map((group) => ({
+							label: group.title,
+							children: group.items.map((item) => ({
+								...item,
+								label: item.title
+							}))
+						}))
+					]
+				}
+			] satisfies GNavbarOption[]
 	);
 	const pageAsideItems = computed(() => docsPageAside[route.path] ?? []);
 	const resolvedPageAsideItems = computed(() => {
@@ -131,10 +138,6 @@
 
 	const openDrawer = () => {
 		drawerOpen.value = true;
-	};
-
-	const navigate = (to: string) => {
-		void router.push(to);
 	};
 
 	const getPageAnchorElement = (href: string) => {
@@ -255,6 +258,7 @@
 		<g-navbar
 			class="docs-layout__navbar"
 			:model-value="route.path"
+			:options="navigationOptions"
 			density="compact"
 			hide-on-scroll
 			aria-label="Documentation navigation">
@@ -270,92 +274,14 @@
 				</router-link>
 			</template>
 
-			<g-navbar-item
-				v-for="item in navbarItems"
-				:key="item.to"
-				:label="item.label"
-				:value="item.to"
-				@click="navigate(item.to)">
+			<template #item="{ option }">
 				<span class="docs-layout__nav-label">
-					<span>{{ item.label }}</span>
+					<span>{{ option.label }}</span>
 					<docs-release-badge
-						v-if="item.badge"
-						:badge="item.badge" />
+						v-if="'badge' in option && option.badge"
+						:badge="option.badge as DocsReleaseBadgeMeta" />
 				</span>
-			</g-navbar-item>
-
-			<g-navbar-menu
-				label="Gradient engine"
-				:value="gradientEngineGroupValue"
-				:close-on-select="false">
-				<template #dropdown="{ closeDropdown }">
-					<nav
-						class="docs-layout__resources-menu"
-						aria-label="Gradient engine">
-						<router-link
-							v-for="page in gradientEnginePages"
-							:key="page.to"
-							class="docs-layout__resource-link"
-							:to="page.to"
-							@click="closeDropdown">
-							{{ page.label }}
-						</router-link>
-					</nav>
-				</template>
-			</g-navbar-menu>
-
-			<g-navbar-menu
-				label="Resources"
-				:value="resourcesGroupValue">
-				<template #dropdown>
-					<nav
-						class="docs-layout__resources-menu"
-						aria-label="Documentation resources">
-						<router-link
-							v-for="item in resourceNavbarItems"
-							:key="item.to"
-							class="docs-layout__resource-link"
-							:to="item.to">
-							{{ item.label }}
-						</router-link>
-					</nav>
-				</template>
-			</g-navbar-menu>
-
-			<g-navbar-menu
-				label="Components"
-				:value="componentsGroupValue"
-				@click="navigate('/docs/components')">
-				<template #dropdown>
-					<div class="docs-layout__components-menu">
-						<router-link
-							class="docs-layout__components-link"
-							to="/docs/components">
-							<span>Overview</span>
-							<small>Groups, anatomy and usage</small>
-						</router-link>
-						<section
-							v-for="group in groupedComponentMenu"
-							:key="group.id"
-							class="docs-layout__components-group">
-							<h2>{{ group.title }}</h2>
-							<router-link
-								v-for="component in group.items"
-								:key="component.id"
-								class="docs-layout__components-link"
-								:to="component.to">
-								<span class="docs-layout__components-title">
-									<span>{{ component.title }}</span>
-									<docs-release-badge
-										v-if="component.badge"
-										:badge="component.badge" />
-								</span>
-								<small>{{ component.description }}</small>
-							</router-link>
-						</section>
-					</div>
-				</template>
-			</g-navbar-menu>
+			</template>
 
 			<template #append>
 				<div

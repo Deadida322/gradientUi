@@ -7,9 +7,9 @@ export const docsNextReleaseBadge: DocsReleaseBadgeMeta = {
 };
 
 export const docsUpcomingReleaseBadge: DocsReleaseBadgeMeta = {
-	label: '1.2.0',
+	label: '1.4.0',
 	tone: 'new',
-	title: 'Introduced in Gradient UI 1.2.0.'
+	title: 'Introduced in Gradient UI 1.4.0.'
 };
 
 export const docsVoiceReleaseBadge: DocsReleaseBadgeMeta = {
@@ -22,4 +22,10 @@ export const docsTestingBadge: DocsReleaseBadgeMeta = {
 	label: 'In test',
 	tone: 'testing',
 	title: 'API or visuals may change before the stable release.'
+};
+
+export const docs140ReleaseBadge: DocsReleaseBadgeMeta = {
+	label: '1.4.0',
+	tone: 'new',
+	title: 'New in Gradient UI 1.4.0.'
 };

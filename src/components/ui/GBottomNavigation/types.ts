@@ -46,6 +46,7 @@ export const makeBottomNavigationProps = propsFactory({
 		type: String as PropType<'static' | 'sticky' | 'fixed'>,
 		default: 'static'
 	},
+	pill: Boolean,
 	ariaLabel: { type: String, default: 'Bottom navigation' },
 	showLabels: { type: Boolean, default: true }
 });

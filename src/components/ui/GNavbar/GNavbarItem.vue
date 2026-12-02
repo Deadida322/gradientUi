@@ -1,5 +1,14 @@
 <script setup lang="ts" generic="T extends NavbarValue = NavbarValue">
-	import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+	import {
+		computed,
+		onBeforeUnmount,
+		onMounted,
+		ref,
+		watch,
+		type ComponentPublicInstance
+	} from 'vue';
+	import { isClientHTMLElement } from '@/ssr/utils';
+	import { useLinkTagName } from '@/use/routerLink';
 	import GIcon from '@/components/ui/GIcon/GIcon.vue';
 	import { useSurfaceColor } from '@/use/surfaceColor';
 	import { useNavbarInject } from './context';
@@ -44,24 +53,17 @@
 		select,
 		closeDropdown
 	}));
-	const isLink = computed(() => Boolean(props.href) && !props.disabled);
-	const actionTag = computed(() => (isLink.value ? 'a' : 'button'));
-	const actionAttrs = computed(() =>
-		isLink.value
-			? {
-					href: props.href,
-					target: props.target,
-					rel:
-						props.rel ??
-						(props.target === '_blank'
-							? 'noopener noreferrer'
-							: undefined)
-				}
-			: {
-					type: 'button',
-					disabled: props.disabled
-				}
+	const { tagName: actionTag, tagAttrs: actionAttrs } = useLinkTagName(
+		props,
+		'button'
 	);
+
+	const setActionRef = (
+		element: Element | ComponentPublicInstance | null
+	) => {
+		const resolved = element && '$el' in element ? element.$el : element;
+		actionRef.value = isClientHTMLElement(resolved) ? resolved : null;
+	};
 
 	function register() {
 		if (!navbar || !actionRef.value) return;
@@ -131,7 +133,7 @@
 		role="none">
 		<component
 			:is="actionTag"
-			ref="actionRef"
+			:ref="setActionRef"
 			v-ripple
 			class="g-navbar-item__action"
 			role="menuitem"

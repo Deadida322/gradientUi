@@ -35,6 +35,7 @@ export const componentNames = [
 	'GImg',
 	'GInput',
 	'GLoading',
+	'GSkeleton',
 	'GMenu',
 	'GModal',
 	'GNavbar',
