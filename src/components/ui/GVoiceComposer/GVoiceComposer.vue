@@ -52,11 +52,13 @@
 <template>
 	<div
 		ref="root"
-		class="g-voice-composer">
+		class="g-voice-composer"
+		:class="{ 'g-voice-composer_end': props.direction === 'end' }">
 		<div class="g-voice-composer__stage">
 			<template v-if="draft">
 				<g-voice-message
 					ref="player"
+					:direction="props.direction"
 					class="g-voice-composer__message"
 					:size="props.size"
 					:src="draft.blob"
@@ -84,6 +86,7 @@
 			<g-voice-recorder
 				v-else
 				ref="recorder"
+				:direction="props.direction"
 				class="g-voice-composer__recorder"
 				:size="props.size"
 				:waveform-bars="props.waveformBars"
@@ -142,6 +145,11 @@
 			flex: 1;
 			width: 100%;
 			min-width: 0;
+		}
+
+		&_end,
+		&_end &__stage {
+			flex-direction: row-reverse;
 		}
 	}
 </style>

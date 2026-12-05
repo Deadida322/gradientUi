@@ -10,6 +10,7 @@
 	const props = defineProps({
 		...makeFileProps(),
 		imageOnly: Boolean,
+		src: String,
 		dropzone: Boolean
 	});
 	const emit = defineEmits<GFileEmits>();
@@ -41,6 +42,7 @@
 			@change="control.onChange" />
 		<component
 			:is="props.dropzone ? GFileDropArea : GFileField"
+			:src="props.src"
 			:control="control">
 			<template
 				v-for="(_, name) in $slots"

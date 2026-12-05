@@ -6,6 +6,7 @@
 	import { useDisabled } from '@/use/disabled';
 	import { useGlass } from '@/use/glass';
 	import { useSize } from '@/use/size';
+	import { useResponsiveComponentProps } from '@/use/responsive';
 	import { useSurfaceColor } from '@/use/surfaceColor';
 	import { useVariant } from '@/use/variant';
 
@@ -35,7 +36,8 @@
 	const hasAppend = computed(
 		() => Boolean(slots.append) || Boolean(props.appendIcon)
 	);
-	const sizeClass = useSize(props, 'g-field-base');
+	const responsiveProps = useResponsiveComponentProps(props, ['size']);
+	const sizeClass = useSize(responsiveProps, 'g-field-base');
 	const disabledClass = useDisabled(props, 'g-field-base');
 	const variantClass = useVariant(props, 'g-field-base');
 	const { resolvedColor, resolvedState, colorStyles } =

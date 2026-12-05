@@ -29,3 +29,9 @@ export const docs140ReleaseBadge: DocsReleaseBadgeMeta = {
 	tone: 'new',
 	title: 'New in Gradient UI 1.4.0.'
 };
+
+export const docs150ReleaseBadge: DocsReleaseBadgeMeta = {
+	label: '1.5.0',
+	tone: 'new',
+	title: 'Updated in Gradient UI 1.5.0.'
+};

@@ -6,8 +6,10 @@ import { makeFieldFrameProps, makeFieldVariantProps } from '@/use/form/props';
 import { makeGlassProps } from '@/use/glass';
 import { propsFactory } from '@/utils/propsFactory';
 import type { PropType } from 'vue';
+import { makeResponsiveProps } from '@/use/responsive';
 
 export const makeFieldBaseProps = propsFactory({
+	...makeResponsiveProps<{ size: Sizes }>(),
 	...makeColorProps(),
 	...makeFieldVariantProps(),
 	...makeGlassProps(),

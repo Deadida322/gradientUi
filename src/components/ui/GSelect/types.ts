@@ -1,3 +1,4 @@
+import type { ResponsiveProps } from '@/use/responsive';
 import type { PLASlots } from '@/types/CommonTypes';
 import type { MdiIcon } from '@/types/CommonTypes';
 import type { Sizes } from '@/types/CommonTypes';
@@ -32,6 +33,7 @@ export type GSelectProps<
 	disabled?: boolean;
 	clearable?: boolean;
 	size?: Sizes;
+	responsive?: ResponsiveProps<{ size: Sizes }>;
 	state?: GGradienStates;
 	message?: string;
 	hideMessage?: boolean;

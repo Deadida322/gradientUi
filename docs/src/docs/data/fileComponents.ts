@@ -3,7 +3,7 @@ import type {
 	DocsComponentCatalogItem
 } from './componentApi';
 import type { DocsComponentPageMeta, DocsPropRow } from '@docs/types';
-import { docsNextReleaseBadge } from './releaseBadges';
+import { docs150ReleaseBadge, docsNextReleaseBadge } from './releaseBadges';
 
 const definitions = [
 	{
@@ -150,13 +150,27 @@ export const fileComponentCatalog: DocsComponentCatalogItem[] = definitions.map(
 		...item,
 		group: 'form',
 		to: `/docs/components/${item.id}`,
-		badge: docsNextReleaseBadge
+		badge:
+			item.id === 'image-dropzone'
+				? docs150ReleaseBadge
+				: docsNextReleaseBadge
 	})
 );
 export const fileComponentApi: DocsComponentApi[] = definitions.map((item) => ({
 	...item,
 	group: 'form',
-	props,
+	props:
+		item.id === 'image-dropzone'
+			? [
+					{
+						name: 'src',
+						type: 'string',
+						description:
+							'Display-only image URL used before selecting an image and after removing it. Does not change modelValue. New in 1.5.0.'
+					},
+					...props
+				]
+			: props,
 	emits: [
 		{
 			name: 'update:modelValue',

@@ -173,6 +173,12 @@ export {
 	type GMaskValue
 } from '@/use/mask';
 export { defaultBreakpoints, useBreakpoints } from '@/use/breakpoints';
+export {
+	makeResponsiveProps,
+	useResponsiveComponentProps,
+	useResponsiveProps,
+	type ResponsiveProps
+} from '@/use/responsive';
 export type {
 	BreakpointMap,
 	BreakpointName,

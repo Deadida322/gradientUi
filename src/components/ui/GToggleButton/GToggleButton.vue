@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	import { computed } from 'vue';
+	import { useResponsiveComponentProps } from '@/use/responsive';
 	import GGradient from '../GGradient/GGradient.vue';
 	import GIcon from '../GIcon/GIcon.vue';
 	import { makeToggleButtonProps, type GToggleButtonSlots } from './types';
@@ -8,6 +9,7 @@
 	import { createComponentId } from '@/utils/createComponentId';
 
 	const props = defineProps(makeToggleButtonProps());
+	const responsiveProps = useResponsiveComponentProps(props, ['size']);
 	const slots = defineSlots<GToggleButtonSlots>();
 	const emit = defineEmits<{
 		change: [value: boolean, event: Event];
@@ -40,7 +42,7 @@
 		morphBlobs,
 		morphEnabled,
 		getMorphBlobStyle
-	} = useActionSurface(props, 'g-toggle-button', {
+	} = useActionSurface(responsiveProps, 'g-toggle-button', {
 		focused: () => focused.value,
 		selected: () => modelValue.value
 	});

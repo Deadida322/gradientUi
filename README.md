@@ -75,6 +75,16 @@ Nuxt application/request and offers component auto-imports. For request-aware
 responsive rendering, color mode, CSP and services outside component setup, see
 the [Nuxt and SSR guide](https://gradient-ui-docs.netlify.app/docs/ssr-nuxt).
 
+## Coming in 1.5.0
+
+- Mobile-first responsive props for buttons and form controls; full-width buttons with stretch.
+- Initial image URLs with GImageDropzone.src.
+- Shared navbar dropdown widths through menuOptions.width.
+- Start/end layout for voice recording, playback and composition.
+
+See the [1.5.0 upgrade and release notes](UPGRADE_NOTES.md) and [changelog](CHANGELOG.md).
+The release workflow applies the version bump after this preparation is merged.
+
 ## New in 1.4.0
 
 - [`GSkeleton`](https://gradient-ui-docs.netlify.app/docs/components/skeleton):

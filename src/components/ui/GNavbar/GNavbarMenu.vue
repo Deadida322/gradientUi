@@ -14,6 +14,7 @@
 	import GIcon from '@/components/ui/GIcon/GIcon.vue';
 	import GNavbarSubItem from './GNavbarSubItem.vue';
 	import { useSurfaceColor } from '@/use/surfaceColor';
+	import usePx from '@/use/px';
 	import { provideNavbarMenu } from './menuContext';
 	import { useNavbarInject } from './context';
 	import {
@@ -34,6 +35,14 @@
 		'button'
 	);
 	const navbar = useNavbarInject<T>();
+	const dropdownWidth = usePx(
+		computed(
+			() =>
+				props.menuOptions?.width ??
+				navbar?.menuOptions?.value?.width ??
+				''
+		)
+	);
 	const actionRef = ref<HTMLElement | null>(null);
 	const dropdownRef = ref<HTMLElement | null>(null);
 	const dropdownOpen = ref(false);
@@ -254,7 +263,12 @@
 
 			<div
 				ref="dropdownRef"
-				class="g-navbar-menu__dropdown">
+				class="g-navbar-menu__dropdown"
+				:style="
+					dropdownWidth
+						? { width: dropdownWidth, minWidth: 0 }
+						: undefined
+				">
 				<slot
 					name="dropdown"
 					v-bind="slotProps">

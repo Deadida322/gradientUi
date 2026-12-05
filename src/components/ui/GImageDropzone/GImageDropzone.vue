@@ -1,13 +1,10 @@
 <script setup lang="ts">
 	import { computed, ref, useModel } from 'vue';
 	import GFileControl from '@/components/shared/file/GFileControl.vue';
-	import {
-		makeFileProps,
-		type GFileEmits,
-		type GFileSlots
-	} from '@/use/file';
+	import { type GFileEmits, type GFileSlots } from '@/use/file';
+	import { makeImageDropzoneProps } from './types';
 	defineOptions({ inheritAttrs: false });
-	const props = defineProps(makeFileProps({ accept: 'image/*' }));
+	const props = defineProps(makeImageDropzoneProps());
 	const emit = defineEmits<GFileEmits>();
 	const modelValue = useModel(props, 'modelValue');
 	defineSlots<GFileSlots>();
