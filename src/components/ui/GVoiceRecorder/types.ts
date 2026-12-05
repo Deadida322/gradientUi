@@ -14,6 +14,7 @@ export interface GVoiceRecorderLayout {
 }
 
 export const makeVoiceRecorderProps = propsFactory({
+	direction: { type: String as PropType<'start' | 'end'>, default: 'start' },
 	...makeSizeProps(),
 	disabled: Boolean,
 	waveformBars: Number,

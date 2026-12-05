@@ -129,6 +129,7 @@
 	}
 
 	provideNavbar({
+		menuOptions: toRef(props, 'menuOptions'),
 		modelValue: model,
 		color: toRef(props, 'color'),
 		activeColor: computed(() => props.activeColor),

@@ -9,6 +9,8 @@ import type { GVariant } from '@/use/variant';
 import { propsFactory } from '@/utils/propsFactory';
 import type { PropType } from 'vue';
 import type { StringeredNumber } from '@/types/CommonTypes';
+import type { Sizes } from '@/types/CommonTypes';
+import { makeResponsiveProps } from '@/use/responsive';
 
 export type GFieldVariant = Exclude<GVariant, 'gradient'>;
 
@@ -41,6 +43,7 @@ export const makeFieldStateProps = propsFactory({
 });
 
 export const makeFieldSizeProps = propsFactory({
+	...makeResponsiveProps<{ size: Sizes }>(),
 	...makeSizeProps()
 });
 

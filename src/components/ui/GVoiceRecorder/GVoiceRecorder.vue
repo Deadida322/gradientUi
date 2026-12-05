@@ -125,6 +125,7 @@
 	<div
 		class="g-voice-recorder"
 		:class="{
+			'g-voice-recorder_end': props.direction === 'end',
 			'g-voice-recorder_recording': isRecording,
 			'g-voice-recorder_show-halos': isRecording && layout.halos
 		}">
@@ -322,6 +323,10 @@
 			white-space: nowrap;
 
 			clip-path: inset(50%);
+		}
+
+		&_end &__controls {
+			flex-direction: row-reverse;
 		}
 	}
 </style>

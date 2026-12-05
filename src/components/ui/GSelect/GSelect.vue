@@ -105,6 +105,7 @@
 				class="g-select__activator">
 				<g-field-base
 					v-bind="fieldProps"
+					:responsive="props.responsive"
 					@clear="handleClear">
 					<template #control>
 						<div

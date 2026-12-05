@@ -1,11 +1,13 @@
 <script setup lang="ts">
 	import { computed } from 'vue';
+	import { useResponsiveComponentProps } from '@/use/responsive';
 	import GSquircle from '../GSquircle/GSquircle.vue';
 	import GIcon from '../GIcon/GIcon.vue';
 	import { makeFABProps } from './types';
 	import type { GFABVariant } from './types';
 
 	const props = defineProps(makeFABProps());
+	const responsiveProps = useResponsiveComponentProps(props, ['size']);
 	const slots = defineSlots<{
 		default?: () => unknown;
 		icon?: () => unknown;
@@ -33,8 +35,10 @@
 		outlined: 'tonal'
 	};
 
-	const computedSize = computed(() => sizesMap[props.size ?? 'm']);
-	const computedIconSize = computed(() => iconSizesMap[props.size ?? 'm']);
+	const computedSize = computed(() => sizesMap[responsiveProps.size ?? 'm']);
+	const computedIconSize = computed(
+		() => iconSizesMap[responsiveProps.size ?? 'm']
+	);
 	const computedSquircleVariant = computed(
 		() => squircleVariantMap[props.variant] ?? 'primary'
 	);

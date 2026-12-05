@@ -10,6 +10,7 @@ import type { GGradienStates } from '../GGradient/types';
 import type { GGradientSurfaceFill } from '@/use/gradientSurface';
 import type { PropType } from 'vue';
 import type { GlassProps } from '@/use/glass';
+import { makeResponsiveProps, type ResponsiveProps } from '@/use/responsive';
 import type { GradientMorphInput, GradientMorphOptions } from '@/theme';
 import { makeRouterLinkProps, type RouterTo } from '@/use/routerLink';
 
@@ -17,9 +18,12 @@ export interface GButtonProps extends GlassProps {
 	morph?: boolean;
 	morphOptions?: GradientMorphOptions;
 	morphInput?: Partial<GradientMorphInput>;
+	responsive?: ResponsiveProps<GButtonResponsiveProps>;
+
 	variant?: GButtonVariants;
 	active?: boolean;
 	rounded?: boolean;
+	stretch?: boolean;
 	color?: GColor;
 	iconButton?: MdiIcon;
 	prepend?: MdiIcon;
@@ -42,6 +46,11 @@ export interface GButtonProps extends GlassProps {
 	surfaceFill?: GGradientSurfaceFill;
 }
 
+export interface GButtonResponsiveProps {
+	size: Sizes;
+	stretch: boolean;
+}
+
 export type GButtonVariants =
 	| 'gradient'
 	| 'tonal'
@@ -56,6 +65,8 @@ export const makeButtonProps = propsFactory({
 	...makeGradientProps(),
 	...makeTagNameProps(),
 	...makeRouterLinkProps(),
+	stretch: Boolean as PropType<boolean>,
+	...makeResponsiveProps<GButtonResponsiveProps>(),
 	isIconButton: Boolean as PropType<boolean>,
 	gradientIcon: { type: Boolean, default: true },
 	iconButton: String as PropType<MdiIcon>,

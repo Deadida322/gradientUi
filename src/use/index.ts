@@ -1,4 +1,5 @@
 export * from './breakpoints';
+export * from './responsive';
 export * from './color';
 export * from './colorResolver';
 export * from './defaults';

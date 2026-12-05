@@ -6,7 +6,13 @@
 	import GIcon from '@/components/ui/GIcon/GIcon.vue';
 	import GButton from '@/components/ui/GButton/GButton.vue';
 	import GFileList from './GFileList.vue';
-	const { control } = defineProps<{ control: FileControlView }>();
+	const { control, src } = defineProps<{
+		control: FileControlView;
+		src?: string;
+	}>();
+	const hasBackground = computed(() =>
+		Boolean(control.backgroundFile || src)
+	);
 	const slots = defineSlots<GFileSlots>();
 	const buttonStyle = computed(() => {
 		const size = control.props.buttonProps?.size;
@@ -33,7 +39,7 @@
 		:class="{
 			'g-file-dropzone_dragging': control.isDragging,
 			'g-file-dropzone_interactive': control.interactive,
-			'g-file-dropzone_filled': control.backgroundFile,
+			'g-file-dropzone_filled': hasBackground,
 			'g-file-dropzone_error': control.fieldProps.state === 'error'
 		}"
 		:data-g-validation-error="
@@ -58,9 +64,17 @@
 					loading="eager"
 					class="g-file-dropzone__image" />
 			</slot>
+			<g-img
+				v-else-if="src"
+				:src="src"
+				alt=""
+				fit="cover"
+				position="center center"
+				loading="eager"
+				class="g-file-dropzone__image" />
 		</div>
 		<div
-			v-if="control.backgroundFile"
+			v-if="hasBackground"
 			class="g-file-dropzone__shade"
 			aria-hidden="true"></div>
 		<div

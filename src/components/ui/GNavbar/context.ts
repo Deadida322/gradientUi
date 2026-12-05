@@ -1,9 +1,10 @@
 import type { GColor } from '@/use/color';
 import type { InjectionKey, Ref } from 'vue';
 import { inject, provide } from 'vue';
-import type { NavbarValue } from './types';
+import type { NavbarValue, GNavbarMenuOptions } from './types';
 
 export interface NavbarContext<T = NavbarValue> {
+	menuOptions?: Ref<GNavbarMenuOptions | undefined>;
 	modelValue: Ref<T | undefined>;
 	color: Ref<GColor | undefined>;
 	activeColor: Ref<GColor | undefined>;

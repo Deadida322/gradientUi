@@ -36,10 +36,14 @@
 		}
 		src.value = new Blob([buffer], { type: 'audio/wav' });
 	});
+	const atEnd = ref(false);
 </script>
 
 <template>
 	<div class="docs-component-detail__stack">
+		<g-switch
+			v-model="atEnd"
+			label="Controls at end (direction: end)" />
 		<p class="docs-component-detail__note">
 			Generated local tone sample, not a microphone recording. Only src is
 			passed; the waveform is decoded automatically. Try pause/resume,
@@ -50,6 +54,7 @@
 			label="Disable playback" />
 		<g-voice-message
 			v-if="src"
+			:direction="atEnd ? 'end' : 'start'"
 			:src="src"
 			:disabled="disabled" />
 	</div>

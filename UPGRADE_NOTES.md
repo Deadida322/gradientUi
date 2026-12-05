@@ -1,3 +1,66 @@
+# Gradient UI 1.5.0
+
+## Responsive props
+
+Existing scalar props keep their behavior. GButton supports responsive size and
+stretch; GInput, GTextarea, GSelect, GCombobox, GToggleButton and GFAB support
+responsive size. Settings apply from each breakpoint upward and inherit from
+smaller breakpoints. Undefined entries preserve the previous value, including
+explicit false overrides.
+
+```vue
+<g-button size="s" stretch :responsive="{ md: { size: 'l', stretch: false } }">
+    Save
+</g-button>
+<g-input size="s" :responsive="{ md: { size: 'm' } }" />
+```
+
+Breakpoints: sm 600px, md 900px, lg 1200px, xl 1536px. The mechanism uses the
+existing SSR viewport configuration and updates to the client width on mount.
+Custom components can use makeResponsiveProps<T>(), useResponsiveProps(props,
+keys) (a computed ref), or useResponsiveComponentProps(props, keys) (a readonly
+props facade). Read facade properties inside reactive computations; destructuring
+scalar values produces a snapshot. Only the listed keys are overridden.
+
+## Image dropzone source
+
+```vue
+<g-image-dropzone v-model="file" src="/images/current-cover.jpg" />
+```
+
+src is displayed when no selected image is available. A selected image takes
+precedence; removing it reveals src again. The URL is display-only and does not
+become a File, affect validation, or enter modelValue.
+
+## Navbar menu width
+
+options remains the array of navigation items. Use menuOptions for dropdown
+appearance, either on GNavbar or an individual GNavbarMenu:
+
+```vue
+<g-navbar :options="items" :menu-options="{ width: 320 }" />
+```
+
+Numbers are pixels; CSS lengths such as '24rem' are accepted. A local menu width
+overrides the navbar setting. The default minimum width remains 220px.
+If you used the unreleased options.width API, move it to menuOptions.width.
+
+## Voice controls direction
+
+GVoiceMessage, GVoiceRecorder and GVoiceComposer accept direction="start" (the
+default) or direction="end". End mirrors the horizontal control layout without
+reversing audio playback or waveform seeking. Composer forwards direction to its
+recorder and player. The temporary unreleased row/column values are removed;
+use start/end instead. Documentation examples include an interactive switch.
+
+## Package compatibility
+
+This release targets @gradient-ui/core@1.5.0. No migration is required for
+published 1.4.0 consumers. Gradient Engine stays at 1.2.0 and the core dependency
+stays ^1.2.0; Nuxt 1.1.0 remains compatible. No dependency release is required.
+The checked-in core manifest stays at 1.4.0 until Release Package applies the
+minor bump. This file is the GitHub Release body via upgrade-notes-path.
+
 # Gradient UI 1.4.0
 
 ## Skeleton placeholders

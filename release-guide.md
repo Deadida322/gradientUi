@@ -73,23 +73,18 @@ dist-tag and notes path and set `resume-version` to the tagged version. The
 selected package manifest on the default branch must still match that tag.
 The publisher skips a package version already in the registry.
 
-## Planned release: core 1.4.0
+## Planned release: core 1.5.0
 
-The checked-in core manifest remains at the `1.3.0` baseline so the existing
-workflow applies the minor version bump once. Gradient Engine remains `1.2.0`,
-Nuxt remains `1.1.0` and the private Figma plugin remains `0.1.0`.
-Their compatible dependency ranges are unchanged. This core release uses
-existing engine APIs and needs no prerequisite package release.
+Keep the core manifest and lockfile at the published 1.4.0 baseline. The workflow
+applies the minor bump once. Gradient Engine remains 1.2.0, Nuxt remains 1.1.0
+and the private Figma plugin remains 0.1.0. Dependency ranges are unchanged.
 
 1. Merge the release PR and wait for CI on the default branch.
-2. Run **Release Package** with `package: core`, `version: minor`,
-   `npm-tag: latest` and `upgrade-notes-path: UPGRADE_NOTES.md`.
-   Leave `resume-version` empty for the first attempt.
-3. Verify `v1.4.0`, the GitHub Release and `@gradient-ui/core@1.4.0` on npm.
+2. Run **Release Package** with package: core, version: minor,
+   npm-tag: latest and upgrade-notes-path: UPGRADE_NOTES.md.
+   Leave resume-version empty on the first attempt.
+3. Verify v1.5.0, the GitHub Release and @gradient-ui/core@1.5.0 on npm.
 
-If the release tag was already pushed before a failure, resume with
-`resume-version: 1.4.0` as described above.
-
-Nuxt reads component names from the installed core, including `GSkeleton`,
-without needing a new module release. Historical release badges retain the
-version in which each feature was introduced; new 1.4 features use the 1.4 badge.
+If the tag was already pushed before a failure, resume with resume-version: 1.5.0.
+Use the checks above, including the focused voice browser tests. Historical
+component introduction badges stay unchanged; updated features use the 1.5.0 badge.

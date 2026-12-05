@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.5.0 - Unreleased
+
+### Added
+
+- Added GButton stretch and mobile-first responsive size/stretch overrides.
+- Added responsive size to text fields, selects, comboboxes, toggle buttons and FABs.
+- Exported reusable responsive prop factories and composables.
+- Added GImageDropzone.src for a display-only initial or fallback image.
+- Added shared and per-menu navbar menuOptions.width with numeric and CSS lengths.
+- Added start/end direction to voice messages, recorders and composers.
+
+### Documentation
+
+- Added interactive voice direction examples and API descriptions.
+- Added 1.5.0 upgrade notes, release badges and release workflow instructions.
+
+### Package notes
+
+- Core targets 1.5.0; manifests remain at 1.4.0 until the release workflow runs.
+- Gradient Engine 1.2.0 and Nuxt 1.1.0 remain unchanged and compatible.
+
 ## 1.4.0 - 2026-12-02
 
 ### Added

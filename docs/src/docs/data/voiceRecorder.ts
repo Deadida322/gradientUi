@@ -33,6 +33,13 @@ export const voiceRecorderApi: DocsComponentApi = {
 	description: voiceRecorderCatalog.description,
 	props: [
 		{
+			name: 'direction',
+			type: "'start' | 'end'",
+			defaultValue: "'start'",
+			description:
+				'Controls at the logical start or end of the waveform. End mirrors the horizontal layout; the composer also passes it to the recorder and player.'
+		},
+		{
 			name: 'size',
 			type: "'s' | 'm' | 'l' | 'xl'",
 			defaultValue: "'m'",

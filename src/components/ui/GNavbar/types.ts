@@ -61,6 +61,8 @@ export const makeNavbarProps = propsFactory({
 		type: Array as PropType<readonly GNavbarOption[]>,
 		default: () => []
 	},
+	menuOptions: Object as PropType<GNavbarMenuOptions>,
+
 	hideOnScroll: Boolean,
 	density: {
 		type: String as PropType<NavbarDensity>,
@@ -95,11 +97,17 @@ export const makeNavbarMenuProps = propsFactory({
 		type: Array as PropType<readonly GNavbarSubItemOptions[]>,
 		default: () => []
 	},
+	menuOptions: Object as PropType<GNavbarMenuOptions>,
+
 	closeOnSelect: {
 		type: Boolean,
 		default: true
 	}
 });
+
+export interface GNavbarMenuOptions {
+	width?: number | string;
+}
 
 export const makeNavbarSubItemProps = propsFactory({
 	...makeNavigationItemProps(),

@@ -9,7 +9,7 @@ import type {
 	DocsReleaseBadgeMeta,
 	DocsSlotRow
 } from '@docs/types';
-import { docs140ReleaseBadge, docsNextReleaseBadge } from './releaseBadges';
+import { docs150ReleaseBadge, docsNextReleaseBadge } from './releaseBadges';
 
 export interface DocsComponentApi {
 	id: string;
@@ -112,6 +112,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'button',
+		badge: docs150ReleaseBadge,
 		title: 'GButton',
 		group: 'containment',
 		description: 'Action surface for primary, secondary and icon actions.',
@@ -201,7 +202,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'navbar',
-		badge: docs140ReleaseBadge,
+		badge: docs150ReleaseBadge,
 		title: 'GNavbar',
 		group: 'navigation',
 		description: 'Top navigation shell with groups and dropdown items.',
@@ -244,6 +245,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'input',
+		badge: docs150ReleaseBadge,
 		title: 'GInput',
 		group: 'form',
 		description: 'Text field with validation states and icon slots.',
@@ -251,6 +253,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'textarea',
+		badge: docs150ReleaseBadge,
 		title: 'GTextarea',
 		group: 'form',
 		description: 'Multi-line text input with the shared field foundation.',
@@ -258,6 +261,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'select',
+		badge: docs150ReleaseBadge,
 		title: 'GSelect',
 		group: 'form',
 		description: 'Field-style selection control for compact option sets.',
@@ -265,6 +269,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'combobox',
+		badge: docs150ReleaseBadge,
 		title: 'GCombobox',
 		group: 'form',
 		description:
@@ -301,6 +306,7 @@ export const componentCatalog: DocsComponentCatalogItem[] = [
 	},
 	{
 		id: 'fab',
+		badge: docs150ReleaseBadge,
 		title: 'GFAB',
 		group: 'selection',
 		description: 'Floating action button for prominent contextual actions.',
@@ -1593,6 +1599,12 @@ export const componentApi: DocsComponentApi[] = [
 			'Sticky navigation with selection, dropdown groups, branding and independent item sizing.',
 		props: [
 			{
+				name: 'menuOptions',
+				type: 'GNavbarMenuOptions',
+				description:
+					'Shared dropdown width, overridden by a local menuOptions.width. Number in pixels or CSS length. New in 1.5.0.'
+			},
+			{
 				name: 'options',
 				type: 'readonly GNavbarOption[]',
 				defaultValue: '[]',
@@ -1938,6 +1950,19 @@ export const componentApi: DocsComponentApi[] = [
 		description:
 			'Action surface for primary, secondary and icon actions with gradient-aware states.',
 		props: [
+			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes; stretch: boolean }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
+			{
+				name: 'stretch',
+				type: 'boolean',
+				defaultValue: 'false',
+				description:
+					'Fill the available parent width, including the gradient wrapper. New in 1.5.0.'
+			},
 			{
 				name: 'morphInput',
 				type: 'Partial<GradientMorphInput>',
@@ -3210,6 +3235,12 @@ export const componentApi: DocsComponentApi[] = [
 			'Text field with shared field behavior, validation state and slots for icons or messages.',
 		props: [
 			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
+			{
 				name: 'hideMessage',
 				type: 'boolean',
 				defaultValue: 'false',
@@ -3395,6 +3426,12 @@ export const componentApi: DocsComponentApi[] = [
 			'Multiline text field with the same validation, icon and message behavior as GInput.',
 		props: [
 			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
+			{
 				name: 'hideMessage',
 				type: 'boolean',
 				defaultValue: 'false',
@@ -3527,6 +3564,12 @@ export const componentApi: DocsComponentApi[] = [
 			'Selection control for compact option sets, backed by shared item and floating-layer composables.',
 		props: [
 			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
+			{
 				name: 'items',
 				type: 'SelectItem[]',
 				description: 'Options displayed in the menu.'
@@ -3654,6 +3697,12 @@ export const componentApi: DocsComponentApi[] = [
 		description:
 			'Editable selection control for searchable option sets and custom values. It shares item normalization and validation behavior with GSelect, then adds a typed search model, filtering and optional chip rendering.',
 		props: [
+			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
 			{
 				name: 'items',
 				type: 'readonly T[]',
@@ -5529,6 +5578,12 @@ export const componentApi: DocsComponentApi[] = [
 		description:
 			'Floating squircle action for the most important contextual command on a screen.',
 		props: [
+			{
+				name: 'responsive',
+				type: 'ResponsiveProps<{ size: Sizes }>',
+				description:
+					'Mobile-first overrides: sm 600px, md 900px, lg 1200px, xl 1536px. Values inherit upward. New in 1.5.0.'
+			},
 			{
 				name: 'icon',
 				type: 'MdiIcon',

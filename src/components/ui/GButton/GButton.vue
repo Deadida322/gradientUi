@@ -7,6 +7,7 @@
 	import { useActionSurface } from '@/use/actionSurface';
 	import usePx from '@/use/px';
 	import { useLinkTagName } from '@/use/routerLink';
+	import { useResponsiveComponentProps } from '@/use/responsive';
 
 	defineOptions({ inheritAttrs: false });
 
@@ -21,6 +22,10 @@
 		})
 	);
 
+	const responsiveProps = useResponsiveComponentProps(props, [
+		'size',
+		'stretch'
+	]);
 	const computedBorderRadius = usePx(props.borderRadius);
 	const resolvedBorderWidth = computed(
 		() =>
@@ -42,7 +47,14 @@
 	});
 	const { tagName, tagAttrs } = useLinkTagName(props, 'button');
 	const gradientProps = computed(() => {
-		const { to: _to, morphInput: _morphInput, ...surfaceProps } = props;
+		const {
+			to: _to,
+			morphInput: _morphInput,
+			stretch: _stretch,
+			responsive: _responsive,
+			...surfaceProps
+		} = props;
+
 		return surfaceProps;
 	});
 	const {
@@ -62,13 +74,14 @@
 		morphBlobs,
 		morphEnabled,
 		getMorphBlobStyle
-	} = useActionSurface(props, 'g-button');
+	} = useActionSurface(responsiveProps, 'g-button');
 </script>
 
 <template>
 	<g-gradient
 		v-gradient-icon="{ disabled: !props.gradientIcon }"
 		class="g-gradient"
+		:class="{ 'g-button-stretch': responsiveProps.stretch }"
 		v-bind="{
 			...gradientProps,
 			color: resolvedColor,
@@ -247,4 +260,13 @@
 	@include variants.variant-text('g-button');
 	@include variants.variant-glass('g-button');
 	@include variants.variant-outlined('g-button');
+
+	.g-gradient.g-button-stretch {
+		width: 100%;
+
+		.g-button {
+			width: 100%;
+			min-width: 0;
+		}
+	}
 </style>

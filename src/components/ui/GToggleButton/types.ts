@@ -1,3 +1,4 @@
+import { makeResponsiveProps, type ResponsiveProps } from '@/use/responsive';
 import type { MdiIcon, Sizes } from '@/types/CommonTypes';
 import type { GGradienStates } from '../GGradient/types';
 import type { ValidationRule } from 'gib-validate';
@@ -18,6 +19,7 @@ export interface GToggleButtonProps extends GlassProps {
 	message?: string;
 	disabled?: boolean;
 	size?: Sizes;
+	responsive?: ResponsiveProps<{ size: Sizes }>;
 	state?: GGradienStates;
 	activeColor?: GColor;
 	activeState?: GGradienStates;
@@ -41,6 +43,7 @@ export interface GToggleButtonSlots {
 
 export const makeToggleButtonProps = propsFactory({
 	...makeMaterialProps(),
+	...makeResponsiveProps<{ size: Sizes }>(),
 	...makeGradientProps({
 		borderWidth: undefined
 	}),

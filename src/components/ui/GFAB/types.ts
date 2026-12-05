@@ -1,3 +1,4 @@
+import { makeResponsiveProps, type ResponsiveProps } from '@/use/responsive';
 import type { Sizes } from '@/types/CommonTypes';
 import type { MdiIcon } from '@/types/CommonTypes';
 import type { GColor } from '@/use/color';
@@ -27,6 +28,7 @@ export interface GFABProps {
 	labelPlacement?: GFABLabelPlacement;
 	extended?: boolean;
 	size?: Sizes;
+	responsive?: ResponsiveProps<{ size: Sizes }>;
 	variant?: GFABVariant;
 	color?: GColor;
 	state?: GGradienStates;
@@ -45,6 +47,7 @@ export interface GFABProps {
 
 export const makeFABProps = propsFactory({
 	...makeMaterialProps(),
+	...makeResponsiveProps<{ size: Sizes }>(),
 	...makeGradientGlowProps(),
 	icon: String as PropType<MdiIcon>,
 	label: String,

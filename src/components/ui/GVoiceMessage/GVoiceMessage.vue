@@ -71,6 +71,7 @@
 	<div
 		ref="root"
 		class="g-voice-message"
+		:class="{ 'g-voice-message_end': props.direction === 'end' }"
 		:data-state="state">
 		<div class="g-voice-message__content">
 			<g-button
@@ -193,6 +194,10 @@
 			display: block;
 			color: var(--g-token-color-error);
 			overflow-wrap: anywhere;
+		}
+
+		&_end &__content {
+			flex-direction: row-reverse;
 		}
 	}
 </style>
